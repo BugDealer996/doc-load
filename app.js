@@ -23,6 +23,9 @@
       'mock.question': '取消会中止本次下载，继续则沿用原下载正常保存文件。',
       'mock.cancel': '取消下载', 'mock.continue': '继续下载', 'mock.dup': '重复',
       'mock.foot': '记录仅保存在浏览器本地 · 不上传任何数据',
+      'demo.hint': '试试点下面的按钮，看看会发生什么', 'demo.reset': '再试一次',
+      'demo.cancelTitle': '已阻止本次下载', 'demo.cancelDesc': '文件不会被保存，磁盘空间留住了。',
+      'demo.continueTitle': '已正常保存', 'demo.continueDesc': '沿用原下载任务，文件完整无损坏。',
       'why.title': '围绕下载设计，重复一眼就知道', 'why.desc': '不登录、不上传、不打扰。只在每次下载发生的那一刻，替你多问一句。',
       'why.f1t': '自动记录', 'why.f1d': '每一次浏览器下载都会写入本地清单，不用手动整理。',
       'why.f2t': '重复识别', 'why.f2d': '比对文件名与文件大小，自动忽略常见的「(1)」重复后缀。',
@@ -71,6 +74,9 @@
       'mock.question': 'Cancel stops this download; Continue resumes it and saves the file normally.',
       'mock.cancel': 'Cancel download', 'mock.continue': 'Continue anyway', 'mock.dup': 'Duplicate',
       'mock.foot': 'Records stay in your browser only · nothing is uploaded',
+      'demo.hint': 'Tap a button below and see what happens', 'demo.reset': 'Try again',
+      'demo.cancelTitle': 'Download stopped', 'demo.cancelDesc': 'Nothing was saved — disk space stays yours.',
+      'demo.continueTitle': 'Saved normally', 'demo.continueDesc': 'The original download was resumed, so the file is intact.',
       'why.title': 'Built around your downloads', 'why.desc': 'No sign-in, no upload, no interruption. One extra question at the exact moment each download happens.',
       'why.f1t': 'Auto record', 'why.f1d': 'Every browser download is written to a local list. No manual work needed.',
       'why.f2t': 'Smart matching', 'why.f2d': 'Compares file names and sizes, ignoring common "(1)" suffixes added by the browser.',
@@ -100,6 +106,17 @@
 
   const systemLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
   let lang = systemLang.startsWith('zh') ? 'zh' : 'en';
+  let demoOutcome = null;
+
+  function paintOutcome() {
+    const outcome = document.getElementById('demoOutcome');
+    if (!outcome || !demoOutcome) return;
+    const pack = dict[lang];
+    document.getElementById('demoOutcomeTitle').textContent =
+      pack[demoOutcome === 'cancel' ? 'demo.cancelTitle' : 'demo.continueTitle'];
+    document.getElementById('demoOutcomeDesc').textContent =
+      pack[demoOutcome === 'cancel' ? 'demo.cancelDesc' : 'demo.continueDesc'];
+  }
 
   function apply(nextLang) {
     lang = nextLang;
@@ -122,6 +139,7 @@
       toggle.textContent = lang === 'zh' ? 'EN' : '中';
       toggle.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
     }
+    paintOutcome();
   }
 
   document.getElementById('langToggle').addEventListener('click', () => {
@@ -136,6 +154,52 @@
       });
     });
   });
+
+  const demoPrompt = document.getElementById('demoPrompt');
+  if (demoPrompt) {
+    const actions = document.getElementById('demoActions');
+    const progress = document.getElementById('demoProgress');
+    const outcome = document.getElementById('demoOutcome');
+    const reset = document.getElementById('demoReset');
+    const icon = document.getElementById('demoOutcomeIcon');
+
+    function finish(kind) {
+      demoOutcome = kind;
+      actions.hidden = true;
+      progress.hidden = true;
+      progress.classList.remove('run');
+      outcome.hidden = false;
+      outcome.classList.toggle('stopped', kind === 'cancel');
+      icon.textContent = kind === 'cancel' ? '×' : '✓';
+      paintOutcome();
+    }
+
+    demoPrompt.querySelectorAll('[data-demo]').forEach((button) => {
+      button.addEventListener('click', () => {
+        if (button.dataset.demo === 'cancel') {
+          finish('cancel');
+          return;
+        }
+        actions.hidden = true;
+        outcome.hidden = true;
+        progress.hidden = false;
+        progress.classList.remove('run');
+        void progress.offsetWidth;
+        progress.classList.add('run');
+        window.setTimeout(() => {
+          if (!progress.hidden) finish('continue');
+        }, 950);
+      });
+    });
+
+    reset.addEventListener('click', () => {
+      demoOutcome = null;
+      outcome.hidden = true;
+      progress.hidden = true;
+      progress.classList.remove('run');
+      actions.hidden = false;
+    });
+  }
 
   apply(lang);
 })();

@@ -6,7 +6,7 @@
 <title>DupGuard · 重复下载提醒</title>
 <meta name="description" content="浏览器扩展：自动记录下载过的文件，再次下载相同文件时弹窗确认，取消即阻止，继续才保存。">
 <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261208c">
+<link rel="stylesheet" href="styles.css?v=20261208d">
 </head>
 <body>
 
@@ -59,12 +59,19 @@
           <span class="file-icon">↧</span>
           <div><strong data-i18n="mock.file1">项目资料_v2.zip</strong><small data-i18n="mock.last">上次：12-08 14:32</small></div>
         </div>
-        <div class="prompt">
+        <p class="demo-hint" data-i18n="demo.hint">试试点下面的按钮，看看会发生什么</p>
+        <div class="prompt" id="demoPrompt">
           <strong data-i18n="mock.heading">这个文件已经下载过</strong>
           <p data-i18n="mock.question">取消会中止本次下载，继续则沿用原下载正常保存文件。</p>
-          <div class="prompt-actions">
-            <span data-i18n="mock.cancel">取消下载</span>
-            <span class="primary" data-i18n="mock.continue">继续下载</span>
+          <div class="prompt-actions" id="demoActions">
+            <button class="demo-btn" type="button" data-demo="cancel"><span data-i18n="mock.cancel">取消下载</span></button>
+            <button class="demo-btn primary" type="button" data-demo="continue"><span data-i18n="mock.continue">继续下载</span></button>
+          </div>
+          <div class="demo-progress" id="demoProgress" hidden><i></i></div>
+          <div class="demo-outcome" id="demoOutcome" hidden>
+            <span class="outcome-icon" id="demoOutcomeIcon">✓</span>
+            <span class="outcome-copy"><strong id="demoOutcomeTitle"></strong><small id="demoOutcomeDesc"></small></span>
+            <button class="demo-reset" type="button" id="demoReset"><span data-i18n="demo.reset">再试一次</span></button>
           </div>
         </div>
       </div>
@@ -111,6 +118,6 @@
 </footer>
 </div>
 
-<script src="app.js?v=20261208c"></script>
+<script src="app.js?v=20261208d"></script>
 </body>
 </html>
