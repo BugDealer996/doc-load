@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DupGuard · 重复下载提醒</title>
 <meta name="description" content="浏览器扩展：自动记录下载过的文件，再次下载相同文件时弹窗确认，取消即阻止，继续才保存。">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=20261208b">
 </head>
 <body>
 
@@ -14,7 +14,7 @@
   <div class="shell topbar-inner">
     <a class="brand" href="#top" aria-label="DupGuard home">
       <span class="brand-mark">
-        <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M26 6h12v22h8L32 50 18 28h8V6z"/></svg>
+        <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M26 4h12v20h8L32 44 18 24h8V4z"/><rect x="12" y="45" width="40" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="5"/></svg>
       </span>
       <span class="brand-name">DupGuard</span>
     </a>
@@ -57,16 +57,19 @@
           <span class="console-tag" data-i18n="mock.tag">检测到重复</span>
         </div>
         <div class="console-body">
-          <div class="log-row"><span class="log-glyph">↧</span><span data-i18n="mock.file1">项目资料_v2.zip</span><em>18.6 MB</em></div>
-          <div class="log-row saved"><span class="log-glyph">✓</span><span data-i18n="hero.logged">已记入下载清单</span><em>14:32</em></div>
-          <div class="log-row repeat"><span class="log-glyph">!</span><span data-i18n="mock.file1">项目资料_v2.zip</span><em data-i18n="mock.dup">重复</em></div>
+          <div class="dl-card">
+            <span class="dl-icon">↧</span>
+            <div class="dl-meta"><strong data-i18n="mock.file1">项目资料_v2.zip</strong><span>example.com · 18.6 MB</span></div>
+            <span class="dl-state" data-i18n="hero.logged">已记入下载清单</span>
+            <div class="dl-bar"><i></i></div>
+          </div>
+          <div class="log-row"><span class="log-glyph ok">✓</span><span data-i18n="feature.log1">安装包.exe</span><em data-i18n="feature.logged">已记录</em></div>
+          <div class="log-row"><span class="log-glyph ok">✓</span><span data-i18n="feature.log2">设计稿.zip</span><em data-i18n="feature.logged">已记录</em></div>
+          <div class="log-row repeat"><span class="log-glyph">!</span><span data-i18n="feature.log3">项目资料_v2.zip</span><em data-i18n="mock.dup">重复</em></div>
           <div class="console-alert">
             <strong data-i18n="mock.heading">这个文件已经下载过</strong>
             <p data-i18n="mock.question">取消将直接阻止本次下载，继续则会重新保存一份。</p>
-            <div class="console-buttons">
-              <span data-i18n="mock.cancel">取消下载</span>
-              <span data-i18n="mock.continue">继续下载</span>
-            </div>
+            <div class="console-buttons"><span data-i18n="mock.cancel">取消下载</span><span data-i18n="mock.continue">继续下载</span></div>
           </div>
         </div>
         <div class="console-foot"><span class="live-dot"></span><span data-i18n="mock.foot">记录仅保存在浏览器本地 · 不上传任何数据</span></div>
@@ -89,6 +92,7 @@
     <div class="feature-grid">
       <article class="feature-card feature-lead">
         <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h14v16H5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".6"/></svg></div>
+        <span class="feature-index">01</span>
         <h3 data-i18n="why.f1t">自动记录</h3>
         <p data-i18n="why.f1d">每一次浏览器下载都会写入本地清单，不用手动整理。</p>
         <div class="mini-log">
@@ -99,16 +103,19 @@
       </article>
       <article class="feature-card">
         <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 20h10a1 1 0 0 0 1-1V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <span class="feature-index">02</span>
         <h3 data-i18n="why.f2t">重复识别</h3>
         <p data-i18n="why.f2d">比对文件名与文件大小，自动忽略常见的「(1)」重复后缀。</p>
       </article>
       <article class="feature-card">
         <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 16v3h14v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span class="feature-index">03</span>
         <h3 data-i18n="why.f3t">弹窗确认</h3>
         <p data-i18n="why.f3d">命中重复立即弹窗，由你决定取消还是继续，决定权始终在你手里。</p>
       </article>
       <article class="feature-card">
         <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <span class="feature-index">04</span>
         <h3 data-i18n="why.f4t">本地优先</h3>
         <p data-i18n="why.f4d">记录只留在浏览器本地，不经过任何服务器，随时可以一键清空。</p>
       </article>
@@ -125,17 +132,29 @@
       <article class="demo-card demo-log">
         <div class="demo-head"><span class="num">1</span><h3 data-i18n="live.c1t">第一次下载 · 静默记录</h3></div>
         <p class="demo-desc" data-i18n="live.c1d">像平时一样下载文件，插件不打断你，只把这个文件记进本地清单。</p>
-        <div class="demo-stage">
-          <div class="stage-file"><span class="stage-file-icon">↧</span><span data-i18n="mock.file1">项目资料_v2.zip</span><em>18.6 MB</em></div>
-          <div class="stage-record"><span class="record-dot"></span><span data-i18n="live.recorded">已记录到本地清单</span></div>
+        <div class="browser">
+          <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span data-i18n="demo.manager">下载管理器</span><span class="browser-badge" data-i18n="demo.badgeDone">已完成</span></div>
+          <div class="browser-body">
+            <div class="file-line"><span class="file-glyph">↧</span><div><strong data-i18n="mock.file1">项目资料_v2.zip</strong><small>example.com · 18.6 MB</small></div><span class="file-state" data-i18n="demo.badgeDone">已完成</span></div>
+            <div class="progress"><i></i></div>
+            <div class="file-line"><span class="file-glyph alt">↧</span><div><strong data-i18n="feature.log1">安装包.exe</strong><small>example.com · 42.1 MB</small></div><span class="file-state" data-i18n="demo.badgeDone">已完成</span></div>
+            <div class="record-chip"><span class="record-dot"></span><span data-i18n="live.recorded">已记录到本地清单</span></div>
+          </div>
         </div>
       </article>
       <article class="demo-card demo-alert">
         <div class="demo-head"><span class="num">2</span><h3 data-i18n="live.c2t">再次下载 · 弹窗确认</h3></div>
         <p class="demo-desc" data-i18n="live.c2d">同名同大小的文件再次出现时，弹窗告诉你上次是什么时候下载的。</p>
-        <div class="demo-stage">
-          <div class="stage-file"><span class="stage-file-icon">!</span><span data-i18n="mock.file1">项目资料_v2.zip</span><em data-i18n="mock.dup">重复</em></div>
-          <div class="stage-actions"><span class="stage-btn" data-i18n="mock.cancel">取消下载</span><span class="stage-btn stage-btn-soft" data-i18n="mock.continue">继续下载</span></div>
+        <div class="browser">
+          <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span data-i18n="demo.manager">下载管理器</span><span class="browser-badge alert" data-i18n="mock.tag">检测到重复</span></div>
+          <div class="browser-body alert-body">
+            <div class="file-line"><span class="file-glyph warn">!</span><div><strong data-i18n="mock.file1">项目资料_v2.zip</strong><small data-i18n="mock.last">上次：12-08 14:32</small></div><span class="file-state warn" data-i18n="mock.dup">重复</span></div>
+            <div class="modal">
+              <strong data-i18n="mock.heading">这个文件已经下载过</strong>
+              <p data-i18n="mock.question">取消将直接阻止本次下载，继续则会重新保存一份。</p>
+              <div class="stage-actions"><span class="stage-btn" data-i18n="mock.cancel">取消下载</span><span class="stage-btn stage-btn-soft" data-i18n="mock.continue">继续下载</span></div>
+            </div>
+          </div>
         </div>
       </article>
     </div>
@@ -197,6 +216,6 @@
 </footer>
 </div>
 
-<script src="app.js"></script>
+<script src="app.js?v=20261208b"></script>
 </body>
 </html>
