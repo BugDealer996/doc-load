@@ -49,17 +49,9 @@ body::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 4px; }
 .head { display: flex; align-items: center; gap: 12px; }
 .mark {
   display: grid; place-items: center; width: 44px; height: 44px; flex: none;
-  border-radius: 14px;
-  background: linear-gradient(145deg, var(--brand), #5b76f7);
-  color: #fff;
-  box-shadow: 0 8px 20px rgba(67, 99, 245, .32), inset 0 1px 0 rgba(255, 255, 255, .45);
-  animation: dg-breathe 3.4s ease-in-out infinite;
+  color: var(--brand);
 }
-.mark svg { width: 24px; height: 24px; }
-@keyframes dg-breathe {
-  0%, 100% { transform: scale(1); box-shadow: 0 8px 20px rgba(67, 99, 245, .28), inset 0 1px 0 rgba(255,255,255,.45); }
-  50% { transform: scale(1.06); box-shadow: 0 10px 26px rgba(67, 99, 245, .42), inset 0 1px 0 rgba(255,255,255,.62); }
-}
+.mark svg { width: 27px; height: 27px; }
 .head-text strong { display: block; font-size: 16px; font-weight: 750; color: var(--ink); }
 .head-text small { display: block; margin-top: 2px; color: var(--muted); font-size: 11.5px; }
 
@@ -117,5 +109,5 @@ body::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 4px; }
   fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
 }
 @media (prefers-reduced-motion: reduce) {
-  .mark, .metric-card strong, .status-row .dot { animation: none; }
+  .metric-card strong, .status-row .dot { animation: none; }
 }
