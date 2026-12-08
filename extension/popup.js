@@ -13,38 +13,45 @@
   function render(data) {
     const state = data.state || { enabled: true, records: [] };
     const records = Array.isArray(state.records) ? state.records : [];
+    const enabled = state.enabled !== false;
     $('title').textContent = t.popupTitle || 'Duplicate Download Guard';
-    $('status').textContent = state.enabled ? (t.popupEnabled || '') : (t.popupDisabled || '');
-    $('toggle').checked = state.enabled !== false;
-    $('count').textContent = String(records.length);
+    $('status').textContent = enabled ? (t.popupEnabled || '') : (t.popupDisabled || '');
+    $('hint').textContent = t.popupHint || '';
     $('countLabel').textContent = t.popupRecords || '';
     $('recentTitle').textContent = t.popupRecent || '';
-    $('clearBtn').textContent = t.popupClear || 'Clear';
-    $('siteLink').textContent = t.popupOpenSite || 'Website';
-    $('hint').textContent = t.popupHint || '';
+    $('timeHint').textContent = t.popupTimeHint || '';
+    $('clearText').textContent = t.popupClear || 'Clear';
+    $('siteText').textContent = t.popupSite || 'Website';
+    $('count').textContent = String(records.length);
+    $('statusRow').classList.toggle('paused', !enabled);
 
     const list = $('list');
     list.innerHTML = '';
     if (!records.length) {
       const empty = document.createElement('div');
-      empty.className = 'empty';
+      empty.className = 'empty-history';
       empty.textContent = t.popupEmpty || '';
       list.appendChild(empty);
       return;
     }
     records.slice(-8).reverse().forEach((rec) => {
+      const item = document.createElement('div');
+      item.className = 'history-item';
       const row = document.createElement('div');
-      row.className = 'item';
-      const name = document.createElement('span');
-      name.className = 'item-name';
+      row.className = 'history-row';
+      const name = document.createElement('strong');
       name.textContent = rec.name || 'unknown';
       name.title = rec.name || '';
       const time = document.createElement('span');
-      time.className = 'item-time';
       time.textContent = fmtTime(rec.time || Date.now());
       row.appendChild(name);
       row.appendChild(time);
-      list.appendChild(row);
+      const meta = document.createElement('div');
+      meta.className = 'history-meta';
+      meta.textContent = (rec.count || 1) + ' ' + (t.times || '') + ' · ' + (rec.url || t.unknown || '');
+      item.appendChild(row);
+      item.appendChild(meta);
+      list.appendChild(item);
     });
   }
 
@@ -54,12 +61,18 @@
     });
   }
 
-  $('toggle').addEventListener('change', (event) => {
-    chrome.runtime.sendMessage({ type: 'setEnabled', enabled: event.target.checked }, refresh);
+  $('statusRow').addEventListener('click', () => {
+    chrome.runtime.sendMessage({ type: 'getState' }, (data) => {
+      const next = !((data && data.state && data.state.enabled) !== false);
+      chrome.runtime.sendMessage({ type: 'setEnabled', enabled: next }, refresh);
+    });
   });
   $('clearBtn').addEventListener('click', () => {
     if (!window.confirm(t.popupClearConfirm || 'Clear all records?')) return;
     chrome.runtime.sendMessage({ type: 'clearRecords' }, refresh);
+  });
+  $('siteBtn').addEventListener('click', () => {
+    window.open('https://bugdealer996.github.io/doc-load/', '_blank', 'noopener');
   });
 
   document.documentElement.lang = t.locale || 'zh-CN';

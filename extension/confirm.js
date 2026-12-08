@@ -29,6 +29,7 @@
     document.documentElement.lang = t.locale || 'zh-CN';
     document.title = t.confirmHeading || 'Duplicate download';
     $('tag').textContent = t.confirmTag || '';
+    $('countLabel').textContent = t.countLabel || '';
     $('countBadge').textContent = (request.count || 1) + ' ' + (t.times || '');
     $('heading').textContent = t.confirmHeading || '';
     $('sub').textContent = t.confirmSub || '';
@@ -72,5 +73,6 @@
       return;
     }
     applyText(request);
+    requestAnimationFrame(() => $('overlay').classList.add('in'));
   });
 })();

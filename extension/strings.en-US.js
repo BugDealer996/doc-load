@@ -25,5 +25,7 @@ window.DG_STRINGS = {
   popupClear: 'Clear records',
   popupClearConfirm: 'Clear all local download records? This cannot be undone.',
   popupOpenSite: 'Open introduction',
-  popupHint: 'Use the switch to pause or resume duplicate checking'
+  popupHint: 'Click this row to pause or resume duplicate checking',
+  popupTimeHint: 'Time · File name',
+  popupSite: 'View website'
 };

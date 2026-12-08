@@ -25,5 +25,7 @@ window.DG_STRINGS = {
   popupClear: '清空记录',
   popupClearConfirm: '确定要清空所有本地下载记录吗？此操作不可撤销。',
   popupOpenSite: '打开介绍页',
-  popupHint: '点击开关可暂停 / 恢复重复检测'
+  popupHint: '点击这一行可暂停 / 恢复重复检测',
+  popupTimeHint: '时间 · 文件名',
+  popupSite: '查看介绍网页'
 };

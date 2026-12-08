@@ -7,37 +7,30 @@
 <link rel="stylesheet" href="confirm.css">
 </head>
 <body>
-<main class="card">
-  <div class="top">
-    <span class="tag"><span class="dot"></span><span id="tag"></span></span>
-    <span class="badge" id="countBadge"></span>
-  </div>
-  <h1 id="heading"></h1>
-  <p class="sub" id="sub"></p>
-
-  <div class="file-box">
-    <span class="file-icon">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3v4h4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<div class="overlay" id="overlay">
+  <main class="card" role="dialog" aria-modal="true">
+    <span class="tag" id="tag"></span>
+    <span class="icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
     </span>
-    <span class="file-meta">
-      <strong id="fileName"></strong>
-      <small id="fileSize"></small>
-    </span>
-  </div>
+    <h2 class="title" id="heading"></h2>
+    <p class="desc" id="sub"></p>
 
-  <div class="rows">
-    <div class="row"><span id="labelSource"></span><b id="source"></b></div>
-    <div class="row"><span id="labelLast"></span><b id="lastTime"></b></div>
-  </div>
+    <div class="preview">
+      <div class="file-row"><strong id="fileName"></strong><em id="fileSize"></em></div>
+      <div class="meta-row"><span id="labelSource"></span><b id="source"></b></div>
+      <div class="meta-row"><span id="labelLast"></span><b id="lastTime"></b></div>
+      <div class="meta-row"><span id="countLabel"></span><b id="countBadge"></b></div>
+    </div>
 
-  <p class="question" id="question"></p>
-
-  <div class="actions">
-    <button class="btn ghost" id="cancelBtn" type="button"></button>
-    <button class="btn primary" id="continueBtn" type="button"></button>
-  </div>
-  <p class="foot" id="foot"></p>
-</main>
+    <p class="note" id="question"></p>
+    <div class="actions">
+      <button class="btn btn-ghost" id="cancelBtn" type="button"></button>
+      <button class="btn btn-primary" id="continueBtn" type="button"></button>
+    </div>
+    <p class="foot" id="foot"></p>
+  </main>
+</div>
 <script src="strings.js"></script>
 <script src="confirm.js"></script>
 </body>
