@@ -8,7 +8,7 @@ window.DG_STRINGS = {
   sourceLabel: '来源网站',
   lastLabel: '上次下载',
   countLabel: '历史下载次数',
-  question: '取消将直接阻止本次下载，继续则会重新保存一份。',
+  question: '取消会中止本次下载，继续则沿用原下载正常保存文件。',
   cancelBtn: '取消下载',
   continueBtn: '继续下载',
   foot: '记录仅保存在浏览器本地 · 不会上传任何数据',

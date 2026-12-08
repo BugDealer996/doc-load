@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__NAME__",
   "short_name": "__SHORT__",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "__DESC__",
   "permissions": ["downloads", "storage", "windows", "tabs"],
   "background": {

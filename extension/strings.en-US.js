@@ -8,7 +8,7 @@ window.DG_STRINGS = {
   sourceLabel: 'Source site',
   lastLabel: 'Last downloaded',
   countLabel: 'Times downloaded',
-  question: 'Cancel blocks this download; Continue saves another copy.',
+  question: 'Cancel stops this download; Continue resumes it and saves the file normally.',
   cancelBtn: 'Cancel download',
   continueBtn: 'Continue anyway',
   foot: 'Records stay in your browser only · nothing is uploaded',

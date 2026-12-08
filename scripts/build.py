@@ -25,7 +25,7 @@ LOCALES = {
             "使用说明：\n"
             "- 每次下载都会被记录在浏览器本地；\n"
             "- 再次下载同名且大小相同的文件时，会弹窗询问是否继续；\n"
-            "- 选择取消会阻止本次下载，选择继续则会重新保存文件；\n"
+            "- 选择取消会中止本次下载，选择继续则恢复同一个下载任务并正常保存，不会重新请求链接或损坏文件；\n"
             "- 点击工具栏图标可查看记录、暂停检测或清空记录。\n\n"
             "源码：https://github.com/BugDealer996/doc-load\n"
         ),
@@ -44,7 +44,7 @@ LOCALES = {
             "How it works:\n"
             "- Every download is recorded locally in your browser;\n"
             "- Downloading the same file name and size again opens a confirmation popup;\n"
-            "- Cancel blocks the download; Continue saves another copy;\n"
+            "- Cancel stops the download; Continue resumes the same task and saves it normally;\n"
             "- Click the toolbar icon to review records, pause checking, or clear history.\n\n"
             "Source: https://github.com/BugDealer996/doc-load\n"
         ),

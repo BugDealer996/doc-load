@@ -6,7 +6,7 @@
 <title>DupGuard · 重复下载提醒</title>
 <meta name="description" content="浏览器扩展：自动记录下载过的文件，再次下载相同文件时弹窗确认，取消即阻止，继续才保存。">
 <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261208b">
+<link rel="stylesheet" href="styles.css?v=20261208c">
 </head>
 <body>
 
@@ -20,7 +20,6 @@
     </a>
     <nav class="nav">
       <a href="#why" data-i18n="nav.why">功能</a>
-      <a href="#live" data-i18n="nav.live">演示</a>
       <a class="nav-use" href="#download" data-i18n="nav.use">下载</a>
       <a href="#faq" data-i18n="nav.faq">问答</a>
       <button class="lang-toggle" id="langToggle" type="button" title="Switch language">EN</button>
@@ -46,166 +45,62 @@
         </a>
         <a class="btn btn-soft" href="https://github.com/BugDealer996/doc-load" target="_blank" rel="noopener" data-i18n="cta.source">查看源码</a>
       </div>
-      <div class="hero-note"><span class="check">✓</span><span data-i18n="hero.note">自动记下每次下载 · 不上传 · 可随时清空</span></div>
+      <p class="hero-note" data-i18n="hero.note">自动记下每次下载 · 不上传 · 可随时清空</p>
     </div>
 
-    <div class="hero-visual">
-      <div class="console">
-        <div class="console-top">
-          <span class="dots"><i></i><i></i><i></i></span>
-          <span class="console-title" data-i18n="mock.title">DupGuard · 下载确认</span>
-          <span class="console-tag" data-i18n="mock.tag">检测到重复</span>
+    <div class="hero-card">
+      <div class="card-head">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span data-i18n="mock.title">DupGuard · 下载确认</span>
+        <span class="tag" data-i18n="mock.tag">检测到重复</span>
+      </div>
+      <div class="card-body">
+        <div class="file-row">
+          <span class="file-icon">↧</span>
+          <div><strong data-i18n="mock.file1">项目资料_v2.zip</strong><small data-i18n="mock.last">上次：12-08 14:32</small></div>
         </div>
-        <div class="console-body">
-          <div class="dl-card">
-            <span class="dl-icon">↧</span>
-            <div class="dl-meta"><strong data-i18n="mock.file1">项目资料_v2.zip</strong><span>example.com · 18.6 MB</span></div>
-            <span class="dl-state" data-i18n="hero.logged">已记入下载清单</span>
-            <div class="dl-bar"><i></i></div>
-          </div>
-          <div class="log-row"><span class="log-glyph ok">✓</span><span data-i18n="feature.log1">安装包.exe</span><em data-i18n="feature.logged">已记录</em></div>
-          <div class="log-row"><span class="log-glyph ok">✓</span><span data-i18n="feature.log2">设计稿.zip</span><em data-i18n="feature.logged">已记录</em></div>
-          <div class="log-row repeat"><span class="log-glyph">!</span><span data-i18n="feature.log3">项目资料_v2.zip</span><em data-i18n="mock.dup">重复</em></div>
-          <div class="console-alert">
-            <strong data-i18n="mock.heading">这个文件已经下载过</strong>
-            <p data-i18n="mock.question">取消将直接阻止本次下载，继续则会重新保存一份。</p>
-            <div class="console-buttons"><span data-i18n="mock.cancel">取消下载</span><span data-i18n="mock.continue">继续下载</span></div>
+        <div class="prompt">
+          <strong data-i18n="mock.heading">这个文件已经下载过</strong>
+          <p data-i18n="mock.question">取消会中止本次下载，继续则沿用原下载正常保存文件。</p>
+          <div class="prompt-actions">
+            <span data-i18n="mock.cancel">取消下载</span>
+            <span class="primary" data-i18n="mock.continue">继续下载</span>
           </div>
         </div>
-        <div class="console-foot"><span class="live-dot"></span><span data-i18n="mock.foot">记录仅保存在浏览器本地 · 不上传任何数据</span></div>
       </div>
     </div>
   </section>
 
-  <section class="flow-strip">
-    <div class="flow-item"><span class="flow-num">01</span><div><strong data-i18n="strip.t1">下载即记录</strong><small data-i18n="strip.d1">每一次都留在本地清单</small></div></div>
-    <div class="flow-item"><span class="flow-num">02</span><div><strong data-i18n="strip.t2">重复即提醒</strong><small data-i18n="strip.d2">同名同大小自动识别</small></div></div>
-    <div class="flow-item"><span class="flow-num">03</span><div><strong data-i18n="strip.t3">决定权在你</strong><small data-i18n="strip.d3">取消就阻止，继续才保存</small></div></div>
-  </section>
-
-  <section class="section" id="why">
-    <div class="section-head">
+  <section class="steps" id="why">
+    <div class="steps-head">
       <span class="kicker" data-i18n="kicker.why">DOWNLOAD SMARTER</span>
       <h2 data-i18n="why.title">围绕下载设计，重复一眼就知道</h2>
-      <p data-i18n="why.desc">不登录、不上传、不打扰。只在每次下载发生的那一刻，替你多问一句。</p>
     </div>
-    <div class="feature-grid">
-      <article class="feature-card feature-lead">
-        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h14v16H5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".6"/></svg></div>
-        <span class="feature-index">01</span>
-        <h3 data-i18n="why.f1t">自动记录</h3>
-        <p data-i18n="why.f1d">每一次浏览器下载都会写入本地清单，不用手动整理。</p>
-        <div class="mini-log">
-          <div class="mini-log-row"><span data-i18n="feature.log1">安装包.exe</span><em data-i18n="feature.logged">已记录</em></div>
-          <div class="mini-log-row"><span data-i18n="feature.log2">设计稿.zip</span><em data-i18n="feature.logged">已记录</em></div>
-          <div class="mini-log-row"><span data-i18n="feature.log3">项目资料_v2.zip</span><em class="dup" data-i18n="feature.dupShort">重复</em></div>
-        </div>
-      </article>
-      <article class="feature-card">
-        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 20h10a1 1 0 0 0 1-1V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-        <span class="feature-index">02</span>
-        <h3 data-i18n="why.f2t">重复识别</h3>
-        <p data-i18n="why.f2d">比对文件名与文件大小，自动忽略常见的「(1)」重复后缀。</p>
-      </article>
-      <article class="feature-card">
-        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 16v3h14v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <span class="feature-index">03</span>
-        <h3 data-i18n="why.f3t">弹窗确认</h3>
-        <p data-i18n="why.f3d">命中重复立即弹窗，由你决定取消还是继续，决定权始终在你手里。</p>
-      </article>
-      <article class="feature-card">
-        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-        <span class="feature-index">04</span>
-        <h3 data-i18n="why.f4t">本地优先</h3>
-        <p data-i18n="why.f4d">记录只留在浏览器本地，不经过任何服务器，随时可以一键清空。</p>
-      </article>
+    <div class="steps-grid">
+      <div class="step"><span class="step-num">01</span><h3 data-i18n="strip.t1">下载即记录</h3><p data-i18n="strip.d1">每一次都留在本地清单</p></div>
+      <div class="step"><span class="step-num">02</span><h3 data-i18n="strip.t2">重复即提醒</h3><p data-i18n="strip.d2">同名同大小自动识别</p></div>
+      <div class="step"><span class="step-num">03</span><h3 data-i18n="strip.t3">决定权在你</h3><p data-i18n="strip.d3">取消就阻止，继续才保存</p></div>
     </div>
   </section>
 
-  <section class="section" id="live">
-    <div class="section-head">
-      <span class="kicker" data-i18n="kicker.live">DOWNLOAD FLOW</span>
-      <h2 data-i18n="live.title">一次下载，一次提醒</h2>
-      <p data-i18n="live.desc">下面展示下载时真实会出现的样子。插件在后台运行，只在重复下载时跳出来问一句。</p>
-    </div>
-    <div class="demo-grid">
-      <article class="demo-card demo-log">
-        <div class="demo-head"><span class="num">1</span><h3 data-i18n="live.c1t">第一次下载 · 静默记录</h3></div>
-        <p class="demo-desc" data-i18n="live.c1d">像平时一样下载文件，插件不打断你，只把这个文件记进本地清单。</p>
-        <div class="browser">
-          <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span data-i18n="demo.manager">下载管理器</span><span class="browser-badge" data-i18n="demo.badgeDone">已完成</span></div>
-          <div class="browser-body">
-            <div class="file-line"><span class="file-glyph">↧</span><div><strong data-i18n="mock.file1">项目资料_v2.zip</strong><small>example.com · 18.6 MB</small></div><span class="file-state" data-i18n="demo.badgeDone">已完成</span></div>
-            <div class="progress"><i></i></div>
-            <div class="file-line"><span class="file-glyph alt">↧</span><div><strong data-i18n="feature.log1">安装包.exe</strong><small>example.com · 42.1 MB</small></div><span class="file-state" data-i18n="demo.badgeDone">已完成</span></div>
-            <div class="record-chip"><span class="record-dot"></span><span data-i18n="live.recorded">已记录到本地清单</span></div>
-          </div>
-        </div>
-      </article>
-      <article class="demo-card demo-alert">
-        <div class="demo-head"><span class="num">2</span><h3 data-i18n="live.c2t">再次下载 · 弹窗确认</h3></div>
-        <p class="demo-desc" data-i18n="live.c2d">同名同大小的文件再次出现时，弹窗告诉你上次是什么时候下载的。</p>
-        <div class="browser">
-          <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span data-i18n="demo.manager">下载管理器</span><span class="browser-badge alert" data-i18n="mock.tag">检测到重复</span></div>
-          <div class="browser-body alert-body">
-            <div class="file-line"><span class="file-glyph warn">!</span><div><strong data-i18n="mock.file1">项目资料_v2.zip</strong><small data-i18n="mock.last">上次：12-08 14:32</small></div><span class="file-state warn" data-i18n="mock.dup">重复</span></div>
-            <div class="modal">
-              <strong data-i18n="mock.heading">这个文件已经下载过</strong>
-              <p data-i18n="mock.question">取消将直接阻止本次下载，继续则会重新保存一份。</p>
-              <div class="stage-actions"><span class="stage-btn" data-i18n="mock.cancel">取消下载</span><span class="stage-btn stage-btn-soft" data-i18n="mock.continue">继续下载</span></div>
-            </div>
-          </div>
-        </div>
-      </article>
-    </div>
-    <p class="demo-note" data-i18n="live.note">静态页面仅作展示；真实提醒由安装在浏览器中的扩展完成。</p>
-  </section>
-
-  <section class="section" id="download">
-    <div class="section-head">
-      <span class="kicker" data-i18n="kicker.start">START DOWNLOADING</span>
-      <h2 data-i18n="start.title">装好之后，下载照旧，重复多问一句</h2>
-      <p data-i18n="start.desc">插件会按你的系统语言自动匹配版本，加载后像往常一样下载就好。</p>
-    </div>
-    <div class="timeline">
-      <div class="timeline-step"><span class="timeline-num">01</span><h3 data-i18n="start.s1t">下载插件</h3><p data-i18n="start.s1d">页面会自动识别你的系统语言并匹配对应版本，下载后解压到一个固定的文件夹。</p><span class="step-tag" data-i18n="start.s1tag">自动匹配语言</span></div>
-      <div class="timeline-step"><span class="timeline-num">02</span><h3 data-i18n="start.s2t">加载到浏览器</h3><p data-i18n="start.s2d">打开 chrome://extensions，开启开发者模式，选择「加载已解压的扩展程序」。</p><span class="step-tag" data-i18n="start.s2tag">Chrome / Edge</span></div>
-      <div class="timeline-step"><span class="timeline-num">03</span><h3 data-i18n="start.s3t">正常下载</h3><p data-i18n="start.s3d">遇到重复文件时弹窗会问你一句：取消就阻止，继续才保存。</p><span class="step-tag" data-i18n="start.s3tag">取消或继续</span></div>
-    </div>
-    <div class="download-panel">
-      <div class="download-panel-copy">
-        <span class="panel-badge" data-i18n="dl.flag">AUTO</span>
-        <h3 data-i18n="dl.title">下载浏览器插件</h3>
-        <p data-i18n="dl.desc">网页语言会自动匹配对应的插件版本，不需要自己选择。</p>
-      </div>
-      <a class="btn btn-primary" id="cardDownload" href="downloads/dupguard-zh-CN.zip" download>
-        <span data-i18n="dl.btn">下载插件</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="section" id="faq">
-    <div class="section-head">
+  <section class="faq-section" id="faq">
+    <div class="faq-head">
       <span class="kicker" data-i18n="kicker.faq">DOWNLOAD FAQ</span>
       <h2 data-i18n="faq.title">常见问题</h2>
     </div>
     <div class="faq-list">
       <details class="faq-item"><summary><span data-i18n="faq.q1">下载记录保存在哪里？</span><span class="plus">+</span></summary><p data-i18n="faq.a1">只保存在当前浏览器的扩展本地存储中，不会上传到任何服务器。</p></details>
       <details class="faq-item"><summary><span data-i18n="faq.q2">怎么判断是「同一个文件」？</span><span class="plus">+</span></summary><p data-i18n="faq.a2">比对文件名和文件大小，并忽略浏览器自动添加的「(1)」一类后缀；大小明显不同则视为不同文件。</p></details>
-      <details class="faq-item"><summary><span data-i18n="faq.q3">选择取消后，文件还会被保存吗？</span><span class="plus">+</span></summary><p data-i18n="faq.a3">不会。插件会在下载真正开始前取消该任务；选择继续才会重新下载一份。</p></details>
-      <details class="faq-item"><summary><span data-i18n="faq.q4">支持哪些浏览器？</span><span class="plus">+</span></summary><p data-i18n="faq.a4">基于 Chrome Manifest V3 开发，支持 Chrome、Edge 等 Chromium 内核浏览器。</p></details>
-      <details class="faq-item"><summary><span data-i18n="faq.q5">不想记录了怎么办？</span><span class="plus">+</span></summary><p data-i18n="faq.a5">点击浏览器工具栏里的插件图标，可以暂停检测，或一键清空全部本地记录。</p></details>
+      <details class="faq-item"><summary><span data-i18n="faq.q3">选择取消后，文件还会被保存吗？</span><span class="plus">+</span></summary><p data-i18n="faq.a3">不会。插件会先暂停这次下载，只有你选择继续时才会恢复同一个下载任务并正常保存，不会重新请求链接，也不会损坏文件。</p></details>
     </div>
   </section>
 
-  <section class="cta-band">
+  <section class="cta-band" id="download">
     <h2 data-i18n="cta.title">让每一次下载都值得</h2>
     <p data-i18n="cta.desc">不需要账号，不需要配置。装好之后，每一次下载都会被好好记着。</p>
-    <div class="cta-actions">
-      <a class="btn btn-primary" id="ctaPrimary" href="downloads/dupguard-zh-CN.zip" download>
-        <span data-i18n="cta.primary">下载插件</span>
-      </a>
-    </div>
+    <a class="btn btn-primary" id="ctaPrimary" href="downloads/dupguard-zh-CN.zip" download>
+      <span data-i18n="cta.primary">下载插件</span>
+    </a>
     <div class="cta-note" data-i18n="cta.note">记录每次下载 · 不上传 · MIT 开源</div>
   </section>
 
@@ -216,6 +111,6 @@
 </footer>
 </div>
 
-<script src="app.js?v=20261208b"></script>
+<script src="app.js?v=20261208c"></script>
 </body>
 </html>

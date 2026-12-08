@@ -2,7 +2,6 @@
 
 const STATE_KEY = 'dg_state_v1';
 const PENDING_KEY = 'dg_pending_v1';
-const APPROVALS_KEY = 'dg_approvals_v1';
 const WINDOW_KEY = 'dg_window_v1';
 
 function uid() {
@@ -65,22 +64,6 @@ function findMatch(records, item) {
     return rec;
   }
   return null;
-}
-
-async function consumeApproval(item) {
-  const data = await chrome.storage.local.get(APPROVALS_KEY);
-  const list = data[APPROVALS_KEY] || [];
-  const now = Date.now();
-  let index = list.findIndex((a) =>
-    a.url === item.url && normName(a.name) === normName(item.filename) && now - a.time < 15000
-  );
-  if (index < 0) {
-    index = list.findIndex((a) => a.url === item.url && now - a.time < 15000);
-  }
-  if (index < 0) return false;
-  list.splice(index, 1);
-  await chrome.storage.local.set({ [APPROVALS_KEY]: list });
-  return true;
 }
 
 async function upsertRecord(item) {
@@ -153,16 +136,19 @@ async function resolveDecision(id, approve) {
   await setWindowId(null);
 
   if (approve) {
+    // Resume the ORIGINAL download so Chrome keeps the bytes it already received.
+    // Re-issuing chrome.downloads.download(url) could fetch a different/expired
+    // resource and produce a corrupted file.
     try {
-      const data = await chrome.storage.local.get(APPROVALS_KEY);
-      const approvals = data[APPROVALS_KEY] || [];
-      approvals.push({ url: request.url, name: request.name, time: Date.now() });
-      await chrome.storage.local.set({ [APPROVALS_KEY]: approvals.slice(-20) });
-      const options = { url: request.url, conflictAction: 'uniquify' };
-      if (request.name) options.filename = request.name;
-      await chrome.downloads.download(options);
+      await chrome.downloads.resume(request.downloadId);
     } catch (e) {
-      console.warn('DG re-download failed', e);
+      console.warn('DG resume failed', e);
+    }
+    try {
+      const items = await chrome.downloads.search({ id: request.downloadId });
+      if (items && items[0]) await upsertRecord(items[0]);
+    } catch (e) {
+      console.warn('DG record update failed', e);
     }
   } else {
     try {
@@ -176,32 +162,41 @@ async function resolveDecision(id, approve) {
 
 chrome.downloads.onCreated.addListener(async (item) => {
   try {
-    const approved = await consumeApproval(item);
     const state = await getState();
-    if (!approved && state.enabled) {
+    if (state.enabled !== false) {
       const match = findMatch(state.records, item);
       if (match) {
+        // Pause first, then ask. The download itself is kept intact and resumed
+        // on approval — no second request, no re-encoding, no corrupted file.
+        let paused = false;
         try {
-          await chrome.downloads.cancel(item.id);
+          await chrome.downloads.pause(item.id);
+          paused = true;
         } catch (e) {
-          /* download may have completed already */
+          /* too fast to pause, or not pausable: let it finish normally */
         }
-        const pending = await getPending();
-        pending.push({
-          id: uid(),
-          name: cleanName(item.filename || match.name),
-          size: Number(item.totalBytes) > 0 ? Number(item.totalBytes) : Number(match.size) || 0,
-          url: item.url || '',
-          source: hostOf(item.url),
-          lastTime: match.time,
-          count: match.count || 1,
-          downloadId: item.id,
-          active: false,
-          createdAt: Date.now()
-        });
-        await setPending(pending);
-        await processQueue();
-        return;
+        if (paused) {
+          const items = await chrome.downloads.search({ id: item.id });
+          const current = items && items[0];
+          if (current && current.paused && current.state === 'in_progress') {
+            const pending = await getPending();
+            pending.push({
+              id: uid(),
+              name: cleanName(item.filename || match.name),
+              size: Number(item.totalBytes) > 0 ? Number(item.totalBytes) : Number(match.size) || 0,
+              url: item.url || '',
+              source: hostOf(item.url),
+              lastTime: match.time,
+              count: match.count || 1,
+              downloadId: item.id,
+              active: false,
+              createdAt: Date.now()
+            });
+            await setPending(pending);
+            await processQueue();
+            return;
+          }
+        }
       }
     }
     await upsertRecord(item);
@@ -220,13 +215,20 @@ chrome.downloads.onChanged.addListener(async (delta) => {
   }
 });
 
+chrome.downloads.onErased.addListener(async (id) => {
+  const pending = await getPending();
+  const kept = pending.filter((p) => p.downloadId !== id);
+  if (kept.length !== pending.length) await setPending(kept);
+});
+
 chrome.windows.onRemoved.addListener(async (windowId) => {
   const current = await getWindowId();
   if (current && current === windowId) {
     await setWindowId(null);
     const pending = await getPending();
     const active = pending.find((p) => p.active);
-    if (active) await resolveDecision(active.id, false);
+    // Closing the prompt resumes the original download instead of losing it.
+    if (active) await resolveDecision(active.id, true);
   }
 });
 
@@ -263,17 +265,31 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 chrome.runtime.onInstalled.addListener(async () => {
   const state = await getState();
   if (!Array.isArray(state.records)) await setState({ enabled: true, records: [] });
+  await chrome.storage.local.remove('dg_approvals_v1');
 });
 
 (async () => {
+  // Drop prompts whose download no longer exists or is no longer paused.
   const pending = await getPending();
-  const active = pending.find((p) => p.active);
+  const kept = [];
+  for (const request of pending) {
+    let items = [];
+    try {
+      items = await chrome.downloads.search({ id: request.downloadId });
+    } catch (e) {
+      /* ignore */
+    }
+    if (items && items[0] && items[0].paused && items[0].state === 'in_progress') kept.push(request);
+  }
+  if (kept.length !== pending.length) await setPending(kept);
+
+  const active = kept.find((p) => p.active);
   if (active) {
     const known = await getWindowId();
     const windows = await chrome.windows.getAll();
     if (!known || !windows.some((w) => w.id === known)) {
       await setWindowId(null);
-      await resolveDecision(active.id, false);
+      await resolveDecision(active.id, true);
       return;
     }
   }
