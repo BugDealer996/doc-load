@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duplicate Download Guard</title>
+<link rel="stylesheet" href="confirm.css">
+</head>
+<body>
+<main class="card">
+  <div class="top">
+    <span class="tag"><span class="dot"></span><span id="tag"></span></span>
+    <span class="badge" id="countBadge"></span>
+  </div>
+  <h1 id="heading"></h1>
+  <p class="sub" id="sub"></p>
+
+  <div class="file-box">
+    <span class="file-icon">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3v4h4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </span>
+    <span class="file-meta">
+      <strong id="fileName"></strong>
+      <small id="fileSize"></small>
+    </span>
+  </div>
+
+  <div class="rows">
+    <div class="row"><span id="labelSource"></span><b id="source"></b></div>
+    <div class="row"><span id="labelLast"></span><b id="lastTime"></b></div>
+  </div>
+
+  <p class="question" id="question"></p>
+
+  <div class="actions">
+    <button class="btn ghost" id="cancelBtn" type="button"></button>
+    <button class="btn primary" id="continueBtn" type="button"></button>
+  </div>
+  <p class="foot" id="foot"></p>
+</main>
+<script src="strings.js"></script>
+<script src="confirm.js"></script>
+</body>
+</html>

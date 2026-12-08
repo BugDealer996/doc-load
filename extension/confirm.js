@@ -1,0 +1,76 @@
+(function () {
+  const t = window.DG_STRINGS || {};
+  const $ = (id) => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id') || '';
+
+  function formatSize(bytes) {
+    const n = Number(bytes) || 0;
+    if (n <= 0) return t.unknown || 'Unknown';
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+    if (n < 1024 * 1024 * 1024) return (n / 1024 / 1024).toFixed(1) + ' MB';
+    return (n / 1024 / 1024 / 1024).toFixed(2) + ' GB';
+  }
+
+  function formatTime(ms) {
+    if (!ms) return t.unknown || 'Unknown';
+    try {
+      return new Intl.DateTimeFormat(t.locale || 'zh-CN', {
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit'
+      }).format(new Date(ms));
+    } catch (e) {
+      return new Date(ms).toLocaleString();
+    }
+  }
+
+  function applyText(request) {
+    document.documentElement.lang = t.locale || 'zh-CN';
+    document.title = t.confirmHeading || 'Duplicate download';
+    $('tag').textContent = t.confirmTag || '';
+    $('countBadge').textContent = (request.count || 1) + ' ' + (t.times || '');
+    $('heading').textContent = t.confirmHeading || '';
+    $('sub').textContent = t.confirmSub || '';
+    $('fileName').textContent = request.name || t.unknown || 'Unknown';
+    $('fileName').title = request.name || '';
+    $('fileSize').textContent = formatSize(request.size);
+    $('labelSource').textContent = t.sourceLabel || '';
+    $('labelLast').textContent = t.lastLabel || '';
+    $('source').textContent = request.source || t.unknown || 'Unknown';
+    $('lastTime').textContent = formatTime(request.lastTime);
+    $('question').textContent = t.question || '';
+    $('cancelBtn').textContent = t.cancelBtn || 'Cancel';
+    $('continueBtn').textContent = t.continueBtn || 'Continue';
+    $('foot').textContent = t.foot || '';
+  }
+
+  function closeWindow() {
+    chrome.windows.getCurrent((win) => {
+      if (win && win.id) chrome.windows.remove(win.id);
+    });
+  }
+
+  function decide(approve) {
+    $('cancelBtn').disabled = true;
+    $('continueBtn').disabled = true;
+    chrome.runtime.sendMessage({ type: 'decide', id: id, approve: approve }, () => {
+      closeWindow();
+    });
+  }
+
+  $('cancelBtn').addEventListener('click', () => decide(false));
+  $('continueBtn').addEventListener('click', () => decide(true));
+
+  $('heading').textContent = t.loading || 'Loading…';
+  chrome.runtime.sendMessage({ type: 'getRequest', id: id }, (response) => {
+    const request = response && response.request;
+    if (!request) {
+      $('heading').textContent = t.notFound || 'Already handled.';
+      $('sub').textContent = '';
+      setTimeout(closeWindow, 1200);
+      return;
+    }
+    applyText(request);
+  });
+})();
