@@ -19,7 +19,7 @@ scripts/build.py                  一键构建两个语言版本的 zip
 
 ## 安装扩展
 
-1. 从 `downloads/` 下载对应语言的 zip，并解压到一个固定文件夹；
+1. 点击介绍页上的下载按钮（会根据系统语言自动选择对应 zip），或直接从 `downloads/` 取用，解压到一个固定文件夹；
 2. 打开 `chrome://extensions`（Edge 为 `edge://extensions`）；
 3. 开启「开发者模式」，点击「加载已解压的扩展程序」，选择解压后的文件夹。
 
