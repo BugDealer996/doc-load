@@ -52,7 +52,7 @@ LOCALES = {
 }
 
 SHARED_FILES = [
-    "background.js",
+    "background.js", "overlay.js",
     "confirm.html", "confirm.css", "confirm.js",
     "popup.html", "popup.css", "popup.js",
 ]
