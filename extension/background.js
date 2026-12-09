@@ -157,7 +157,7 @@ async function resolveDecision(id, approve) {
   await setWindowId(null);
   if (request.overlayTabId) {
     try {
-      await chrome.tabs.sendMessage(request.overlayTabId, { type: 'dg-close' });
+      await chrome.tabs.sendMessage(request.overlayTabId, { type: 'dg-close', approved });
     } catch (e) {
       /* tab is gone; overlay went with it */
     }
