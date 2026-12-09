@@ -1,8 +1,18 @@
 'use strict';
 
 const STATE_KEY = 'dg_state_v1';
-const PENDING_KEY = 'dg_pending_v1';
+const PENDING_KEY = 'dg_pending_v2';
 const WINDOW_KEY = 'dg_window_v1';
+const COLLECT_MS = 650; // 短时间内到达的重复下载合并为同一批
+
+let writeChain = Promise.resolve();
+function serialized(fn) {
+  const run = writeChain.then(fn, fn);
+  writeChain = run.then(() => {}, () => {});
+  return run;
+}
+
+let flushTimer = null;
 
 function uid() {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -38,7 +48,17 @@ async function setState(state) {
 
 async function getPending() {
   const data = await chrome.storage.local.get(PENDING_KEY);
-  return data[PENDING_KEY] || [];
+  const raw = data[PENDING_KEY] || [];
+  // 兼容旧的扁平结构：升级为单条批次
+  return raw.map((b) => (Array.isArray(b.items) ? b : {
+    id: b.id || uid(),
+    items: [{
+      downloadId: b.downloadId, name: b.name, size: b.size, url: b.url,
+      source: b.source, lastTime: b.lastTime, count: b.count
+    }],
+    active: !!b.active, collecting: false,
+    createdAt: b.createdAt || Date.now(), overlayTabId: b.overlayTabId || null
+  }));
 }
 
 async function setPending(pending) {
@@ -79,13 +99,9 @@ async function upsertRecord(item) {
     if (item.id) rec.downloadId = item.id;
   } else {
     rec = {
-      id: uid(),
-      name,
+      id: uid(), name,
       size: Number(item.totalBytes) > 0 ? Number(item.totalBytes) : 0,
-      url: item.url || '',
-      time: now,
-      count: 1,
-      downloadId: item.id
+      url: item.url || '', time: now, count: 1, downloadId: item.id
     };
     state.records.push(rec);
   }
@@ -102,8 +118,59 @@ async function updateRecordOnComplete(item) {
   await setState(state);
 }
 
-async function openConfirmWindow(request) {
-  const url = chrome.runtime.getURL('confirm.html') + '?id=' + encodeURIComponent(request.id);
+function makeItem(item, match) {
+  return {
+    downloadId: item.id,
+    name: cleanName(item.filename || match.name),
+    size: Number(item.totalBytes) > 0 ? Number(item.totalBytes) : Number(match.size) || 0,
+    url: item.url || '',
+    source: hostOf(item.url),
+    lastTime: match.time,
+    count: match.count || 1
+  };
+}
+
+// 把一条重复下载并入当前批次；短时间内的多条会合并，只弹一次窗。
+async function enqueueDuplicate(detail) {
+  await serialized(async () => {
+    const pending = await getPending();
+    let batch = pending.find((b) => b.collecting && !b.active);
+    if (!batch) {
+      batch = {
+        id: uid(), items: [], active: false, collecting: true,
+        createdAt: Date.now(), overlayTabId: null
+      };
+      pending.push(batch);
+    }
+    if (!batch.items.some((it) => it.downloadId === detail.downloadId)) {
+      batch.items.push(detail);
+    }
+    await setPending(pending);
+    scheduleFlush();
+  });
+}
+
+function scheduleFlush() {
+  if (flushTimer) clearTimeout(flushTimer);
+  flushTimer = setTimeout(() => {
+    flushTimer = null;
+    flushCollecting();
+  }, COLLECT_MS);
+}
+
+async function flushCollecting() {
+  await serialized(async () => {
+    const pending = await getPending();
+    const batch = pending.find((b) => b.collecting && !b.active);
+    if (!batch) return;
+    batch.collecting = false;
+    await setPending(pending);
+  });
+  await processQueue();
+}
+
+async function openConfirmWindow(batch) {
+  const url = chrome.runtime.getURL('confirm.html') + '?id=' + encodeURIComponent(batch.id);
   chrome.windows.create({ url, type: 'popup', width: 480, height: 600, focused: true }, async (win) => {
     if (chrome.runtime.lastError || !win) {
       chrome.tabs.create({ url });
@@ -113,79 +180,96 @@ async function openConfirmWindow(request) {
   });
 }
 
-async function showConfirm(request) {
+// 返回注入的 tabId；若回退到独立窗口则返回 null。
+async function showConfirm(batch) {
   try {
     const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
     const tab = tabs && tabs[0];
     if (tab && tab.id && !/^(chrome|edge|about|view-source):/i.test(tab.url || '')) {
       await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['overlay.js'] });
-      request.overlayTabId = tab.id;
-      const pending = await getPending();
-      const index = pending.findIndex((p) => p.id === request.id);
-      if (index >= 0) {
-        pending[index].overlayTabId = tab.id;
-        await setPending(pending);
-      }
-      return;
+      return tab.id;
     }
   } catch (e) {
     console.warn('DG in-page overlay failed, falling back to popup', e);
   }
-  await openConfirmWindow(request);
+  await openConfirmWindow(batch);
+  return null;
 }
 
-async function processQueue() {
+// 一次只展示一个批次；已有激活批次或正在收集时跳过。
+// 调用方需持有 serialized 锁；死锁风险见 resolveDecision。
+async function processQueueLocked() {
   const pending = await getPending();
-  if (!pending.length || pending.some((p) => p.active)) return;
-  const request = pending[0];
-  request.active = true;
-  request.createdAt = Date.now();
+  if (pending.some((b) => b.active)) return;
+  if (pending.some((b) => b.collecting)) return;
+  const batch = pending.find((b) => !b.active && !b.collecting);
+  if (!batch) return;
+  batch.active = true;
+  batch.createdAt = Date.now();
   await setPending(pending);
-  await showConfirm(request);
+  const tabId = await showConfirm(batch);
+  if (tabId) {
+    const current = await getPending();
+    const live = current.find((b) => b.id === batch.id);
+    if (live) {
+      live.overlayTabId = tabId;
+      await setPending(current);
+    }
+  }
 }
 
+function processQueue() {
+  return serialized(processQueueLocked);
+}
+
+// 对一个批次整体决策：取消则整批一起阻止，继续则整批一起恢复原下载。
 async function resolveDecision(id, approve) {
-  const pending = await getPending();
-  const index = pending.findIndex((p) => p.id === id);
-  if (index < 0) {
-    await processQueue();
-    return;
-  }
-  const request = pending[index];
-  pending.splice(index, 1);
-  await setPending(pending);
-  await setWindowId(null);
-  if (request.overlayTabId) {
-    try {
-      await chrome.tabs.sendMessage(request.overlayTabId, { type: 'dg-close', approved });
-    } catch (e) {
-      /* tab is gone; overlay went with it */
+  return serialized(async () => {
+    const pending = await getPending();
+    const index = pending.findIndex((b) => b.id === id);
+    if (index < 0) {
+      await processQueueLocked();
+      return;
     }
-  }
+    const batch = pending[index];
+    pending.splice(index, 1);
+    await setPending(pending);
+    await setWindowId(null);
 
-  if (approve) {
-    // Resume the ORIGINAL download so Chrome keeps the bytes it already received.
-    // Re-issuing chrome.downloads.download(url) could fetch a different/expired
-    // resource and produce a corrupted file.
-    try {
-      await chrome.downloads.resume(request.downloadId);
-    } catch (e) {
-      console.warn('DG resume failed', e);
+    if (batch.overlayTabId) {
+      try {
+        await chrome.tabs.sendMessage(batch.overlayTabId, { type: 'dg-close', approved: approve });
+      } catch (e) {
+        /* tab is gone; overlay went with it */
+      }
     }
-    try {
-      const items = await chrome.downloads.search({ id: request.downloadId });
-      if (items && items[0]) await upsertRecord(items[0]);
-    } catch (e) {
-      console.warn('DG record update failed', e);
+
+    for (const item of batch.items || []) {
+      if (approve) {
+        // Resume the ORIGINAL download so Chrome keeps the bytes it already received.
+        // Re-issuing chrome.downloads.download(url) could fetch a different/expired
+        // resource and produce a corrupted file.
+        try {
+          await chrome.downloads.resume(item.downloadId);
+        } catch (e) {
+          console.warn('DG resume failed', e);
+        }
+        try {
+          const items = await chrome.downloads.search({ id: item.downloadId });
+          if (items && items[0]) await upsertRecord(items[0]);
+        } catch (e) {
+          console.warn('DG record update failed', e);
+        }
+      } else {
+        try {
+          await chrome.downloads.cancel(item.downloadId);
+        } catch (e) {
+          /* already finished or gone */
+        }
+      }
     }
-  } else {
-    try {
-      await chrome.downloads.cancel(request.downloadId);
-    } catch (e) {
-      /* already finished or gone */
-    }
-  }
-  await processQueue();
+    await processQueueLocked();
+  });
 }
 
 chrome.downloads.onCreated.addListener(async (item) => {
@@ -207,21 +291,7 @@ chrome.downloads.onCreated.addListener(async (item) => {
           const items = await chrome.downloads.search({ id: item.id });
           const current = items && items[0];
           if (current && current.paused && current.state === 'in_progress') {
-            const pending = await getPending();
-            pending.push({
-              id: uid(),
-              name: cleanName(item.filename || match.name),
-              size: Number(item.totalBytes) > 0 ? Number(item.totalBytes) : Number(match.size) || 0,
-              url: item.url || '',
-              source: hostOf(item.url),
-              lastTime: match.time,
-              count: match.count || 1,
-              downloadId: item.id,
-              active: false,
-              createdAt: Date.now()
-            });
-            await setPending(pending);
-            await processQueue();
+            await enqueueDuplicate(makeItem(item, match));
             return;
           }
         }
@@ -244,9 +314,23 @@ chrome.downloads.onChanged.addListener(async (delta) => {
 });
 
 chrome.downloads.onErased.addListener(async (id) => {
-  const pending = await getPending();
-  const kept = pending.filter((p) => p.downloadId !== id);
-  if (kept.length !== pending.length) await setPending(kept);
+  await serialized(async () => {
+    const pending = await getPending();
+    let changed = false;
+    const kept = [];
+    for (const batch of pending) {
+      const before = batch.items.length;
+      batch.items = batch.items.filter((it) => it.downloadId !== id);
+      if (batch.items.length !== before) changed = true;
+      if (batch.items.length) kept.push(batch);
+      else if (batch.active && batch.overlayTabId) {
+        try {
+          await chrome.tabs.sendMessage(batch.overlayTabId, { type: 'dg-close', approved: true });
+        } catch (e) { /* ignore */ }
+      }
+    }
+    if (changed || kept.length !== pending.length) await setPending(kept);
+  });
 });
 
 chrome.windows.onRemoved.addListener(async (windowId) => {
@@ -254,15 +338,15 @@ chrome.windows.onRemoved.addListener(async (windowId) => {
   if (current && current === windowId) {
     await setWindowId(null);
     const pending = await getPending();
-    const active = pending.find((p) => p.active);
-    // Closing the prompt resumes the original download instead of losing it.
+    const active = pending.find((b) => b.active);
+    // Closing the prompt resumes all original downloads instead of losing them.
     if (active) await resolveDecision(active.id, true);
   }
 });
 
 chrome.tabs.onRemoved.addListener(async (tabId) => {
   const pending = await getPending();
-  const active = pending.find((p) => p.active && p.overlayTabId === tabId);
+  const active = pending.find((b) => b.active && b.overlayTabId === tabId);
   if (active) await resolveDecision(active.id, true);
 });
 
@@ -271,11 +355,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     try {
       if (message.type === 'getRequest') {
         const pending = await getPending();
-        const request = pending.find((p) => p.id === message.id) || null;
+        const request = pending.find((b) => b.id === message.id) || null;
         sendResponse({ request });
       } else if (message.type === 'getActiveRequest') {
         const pending = await getPending();
-        sendResponse({ request: pending.find((p) => p.active) || null });
+        sendResponse({ request: pending.find((b) => b.active) || null });
       } else if (message.type === 'decide') {
         await resolveDecision(message.id, message.approve === true);
         sendResponse({ ok: true });
@@ -306,44 +390,43 @@ chrome.runtime.onInstalled.addListener(async () => {
 });
 
 (async () => {
-  // Drop prompts whose download no longer exists or is no longer paused.
-  const pending = await getPending();
-  const kept = [];
-  for (const request of pending) {
-    let items = [];
-    try {
-      items = await chrome.downloads.search({ id: request.downloadId });
-    } catch (e) {
-      /* ignore */
+  // 清理已失效的下载，并在服务重启后重新排队。
+  await serialized(async () => {
+    const pending = await getPending();
+    const kept = [];
+    for (const batch of pending) {
+      const items = [];
+      for (const request of batch.items || []) {
+        let itemResults = [];
+        try {
+          itemResults = await chrome.downloads.search({ id: request.downloadId });
+        } catch (e) { /* ignore */ }
+        if (itemResults && itemResults[0] && itemResults[0].paused && itemResults[0].state === 'in_progress') {
+          items.push(request);
+        }
+      }
+      if (items.length) {
+        batch.items = items;
+        if (batch.collecting) batch.collecting = false; // 重启后计时器已丢失，直接入队
+        kept.push(batch);
+      } else if (batch.active && batch.overlayTabId) {
+        try {
+          await chrome.tabs.sendMessage(batch.overlayTabId, { type: 'dg-close', approved: true });
+        } catch (e) { /* ignore */ }
+      }
     }
-    if (items && items[0] && items[0].paused && items[0].state === 'in_progress') kept.push(request);
-  }
-  if (kept.length !== pending.length) await setPending(kept);
+    await setPending(kept);
 
-  const overlayRequest = kept.find((p) => p.active && p.overlayTabId);
-  if (overlayRequest) {
-    let tabExists = false;
-    try {
-      await chrome.tabs.get(overlayRequest.overlayTabId);
-      tabExists = true;
-    } catch (e) {
-      /* tab was closed */
+    const active = kept.find((b) => b.active);
+    if (active) {
+      const known = await getWindowId();
+      const windows = await chrome.windows.getAll();
+      if (!known || !windows.some((w) => w.id === known)) {
+        await setWindowId(null);
+        await resolveDecision(active.id, true);
+        return;
+      }
     }
-    if (!tabExists) {
-      await resolveDecision(overlayRequest.id, true);
-      return;
-    }
-  }
-
-  const active = kept.find((p) => p.active);
-  if (active) {
-    const known = await getWindowId();
-    const windows = await chrome.windows.getAll();
-    if (!known || !windows.some((w) => w.id === known)) {
-      await setWindowId(null);
-      await resolveDecision(active.id, true);
-      return;
-    }
-  }
+  });
   await processQueue();
 })();
