@@ -47,6 +47,16 @@
   }
 
   function closeWindow() {
+    if (window.parent !== window) {
+      // Embedded in the current page: ask the host page to remove the overlay.
+      // Never remove the user's real browser window from inside an iframe.
+      try {
+        window.parent.postMessage({ type: 'dg-close' }, '*');
+      } catch (e) {
+        /* ignore */
+      }
+      return;
+    }
     chrome.windows.getCurrent((win) => {
       if (win && win.id) chrome.windows.remove(win.id);
     });
