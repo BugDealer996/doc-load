@@ -137,6 +137,21 @@
     el.classList.add('flash');
   }
 
+  // 数字滚动：从旧值平滑滚到新值，比直接跳数字更有惊喜感
+  function rollNumber(el, from, to, decimals) {
+    if (reduced) { el.textContent = decimals ? to.toFixed(decimals) : to; return; }
+    const start = performance.now();
+    const dur = 650;
+    function frame(now) {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const v = from + (to - from) * eased;
+      el.textContent = decimals ? v.toFixed(decimals) : Math.round(v);
+      if (t < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
   function showConfirm() {
     confirm.hidden = false;
     requestAnimationFrame(() => confirm.classList.add('show'));
@@ -175,12 +190,14 @@
     result.hidden = false;
     result.classList.toggle('stopped', kind === 'cancel');
     icon.textContent = kind === 'cancel' ? '×' : '✓';
+    const prevDownloads = downloads;
+    const prevSaved = saved;
     downloads += 1;
-    $('statDownloads').textContent = downloads;
+    rollNumber($('statDownloads'), prevDownloads, downloads, 0);
     flash($('statDownloads'));
     if (kind === 'cancel') {
       saved += 15.8;
-      $('statSaved').textContent = saved.toFixed(1);
+      rollNumber($('statSaved'), prevSaved, saved, 1);
       flash($('statSaved'));
       if (!reduced) burstConfetti();
     }
