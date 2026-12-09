@@ -1,3 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <g fill="none" stroke="#3b5bfe" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M32 9v16"/><path d="M19 24l13 12 13-12"/><path d="M10 46v5a7 7 0 0 0 7 7h30a7 7 0 0 0 7-7v-5"/></g>
+  <rect x="28.5" y="8" width="7" height="17" rx="3.5" fill="#dbe4ff" transform="rotate(0 32 32)"/>
+  <rect x="28.5" y="8" width="7" height="17" rx="3.5" fill="#c2d0ff" transform="rotate(36 32 32)"/>
+  <rect x="28.5" y="8" width="7" height="17" rx="3.5" fill="#a4b8ff" transform="rotate(72 32 32)"/>
+  <rect x="28.5" y="8" width="7" height="17" rx="3.5" fill="#7f9bff" transform="rotate(108 32 32)"/>
+  <rect x="28.5" y="8" width="7" height="17" rx="3.5" fill="#5a78ff" transform="rotate(144 32 32)"/>
+  <rect x="28.5" y="8" width="7" height="17" rx="3.5" fill="#3b5bfe" transform="rotate(180 32 32)"/>
+  <rect x="28.5" y="8" width="7" height="17" rx="3.5" fill="#3451e8" transform="rotate(216 32 32)"/>
+  <rect x="28.5" y="8" width="7" height="17" rx="3.5" fill="#4a67fa" transform="rotate(252 32 32)"/>
+  <rect x="28.5" y="8" width="7" height="17" rx="3.5" fill="#7893ff" transform="rotate(288 32 32)"/>
+  <rect x="28.5" y="8" width="7" height="17" rx="3.5" fill="#aec0ff" transform="rotate(324 32 32)"/>
 </svg>
