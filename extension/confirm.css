@@ -33,8 +33,8 @@ body {
   padding: 26px 26px 22px;
   border-radius: 22px;
   background: var(--glass);
-  border: 1px solid var(--edge);
-  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .5);
+  border: 0;
+  box-shadow: var(--shadow);
   -webkit-backdrop-filter: blur(28px) saturate(180%);
   backdrop-filter: blur(28px) saturate(180%);
   color: var(--ink);
@@ -59,10 +59,10 @@ body {
   margin: 0 0 16px; padding: 12px 14px;
   border-radius: 14px;
   background: rgba(255, 255, 255, .38); background: light-dark(rgba(255, 255, 255, .38), rgba(255, 255, 255, .07));
-  border: 1px solid var(--edge);
+  border: 0;
   font-size: 11.5px; line-height: 1.65;
 }
-.file-row { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--edge); }
+.file-row { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; }
 .file-row strong { font-size: 12.5px; font-weight: 750; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .file-row em { margin-left: auto; font-style: normal; color: var(--brand); font-weight: 750; flex: none; }
 .meta-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; color: var(--muted); }
