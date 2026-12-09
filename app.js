@@ -3,105 +3,73 @@
 
   const dict = {
     zh: {
-      'nav.why': '功能', 'nav.live': '演示', 'nav.use': '下载', 'nav.faq': '问答', 'nav.github': 'GitHub',
+      'nav.why': '功能', 'nav.use': '下载', 'nav.faq': '问答', 'nav.github': 'GitHub',
       'hero.badge': '为每一次下载把关',
       'hero.title1': '下载之前，', 'hero.title2': '先问一句。',
       'hero.desc': '每次下载都会被悄悄记下来。再次下载同名同大小的文件时，插件会弹窗问你一句：取消就阻止这次下载，继续才真正保存，帮你省下重复的磁盘空间。',
-      'hero.note': '自动记下每次下载 · 不上传 · 可随时清空', 'hero.logged': '已记入下载清单',
+      'hero.note': '自动记下每次下载 · 不上传 · 可随时清空',
+      'lab.title': 'DupGuard · 下载实验台', 'lab.tag': '亲手试试', 'lab.live': '实时演示',
+      'track.1': '下载', 'track.2': '记录', 'track.3': '提醒',
+      'lab.file': '项目资料_v2.zip', 'lab.size': '15.8 MB · 上次 12-08 14:32', 'lab.recorded': '已记录',
+      'lab.hint': '点下面的按钮，亲手试试重复下载会发生什么', 'lab.start': '再下载一次', 'lab.again': '再来一次',
+      'lab.yourTurn': '看明白了吗？轮到你亲手试试', 'lab.auto': '先看一遍它怎么工作…',
+      'lab.statDownloads': '已下载', 'lab.statSaved': '已省下', 'lab.times': '次',
+      'lab.downloading': '正在下载…',
+      'lab.cancelTitle': '已阻止本次下载', 'lab.cancelDesc': '文件没被保存，15.8 MB 磁盘空间留住了。',
+      'lab.continueTitle': '已正常保存', 'lab.continueDesc': '沿用原下载任务，文件完整无损坏。',
+      'mock.heading': '这个文件已经下载过',
+      'mock.question': '取消会中止本次下载，继续则沿用原下载正常保存文件。',
+      'mock.cancel': '取消下载', 'mock.continue': '继续下载',
       'strip.t1': '下载即记录', 'strip.d1': '每一次都留在本地清单',
       'strip.t2': '重复即提醒', 'strip.d2': '同名同大小自动识别',
       'strip.t3': '决定权在你', 'strip.d3': '取消就阻止，继续才保存',
-      'feature.log1': '安装包.exe', 'feature.log2': '设计稿.zip', 'feature.log3': '项目资料_v2.zip',
-      'feature.logged': '已记录', 'feature.dupShort': '重复',
-      'demo.manager': '下载管理器', 'demo.badgeDone': '已完成',
       'cta.primary': '下载插件', 'cta.source': '查看源码',
       'btn.downloading': '正在下载…', 'btn.done': '已开始下载',
       'cta.title': '让每一次下载都值得', 'cta.desc': '不需要账号，不需要配置。装好之后，每一次下载都会被好好记着。',
       'cta.note': '记录每次下载 · 不上传 · MIT 开源',
-      'kicker.why': 'DOWNLOAD SMARTER', 'kicker.live': 'DOWNLOAD FLOW',
-      'kicker.start': 'START DOWNLOADING', 'kicker.faq': 'DOWNLOAD FAQ',
-      'mock.title': 'DupGuard · 下载确认', 'mock.tag': '检测到重复',
-      'mock.heading': '这个文件已经下载过', 'mock.times': '已下载 3 次',
-      'mock.file1': '项目资料_v2.zip', 'mock.file2': '来源：example.com', 'mock.last': '上次：12-08 14:32',
-      'mock.question': '取消会中止本次下载，继续则沿用原下载正常保存文件。',
-      'mock.cancel': '取消下载', 'mock.continue': '继续下载', 'mock.dup': '重复',
-      'mock.foot': '记录仅保存在浏览器本地 · 不上传任何数据',
-      'demo.hint': '试试点下面的按钮，看看会发生什么', 'demo.reset': '再试一次',
-      'demo.cancelTitle': '已阻止本次下载', 'demo.cancelDesc': '文件不会被保存，磁盘空间留住了。',
-      'demo.continueTitle': '已正常保存', 'demo.continueDesc': '沿用原下载任务，文件完整无损坏。',
-      'why.title': '围绕下载设计，重复一眼就知道', 'why.desc': '不登录、不上传、不打扰。只在每次下载发生的那一刻，替你多问一句。',
-      'why.f1t': '自动记录', 'why.f1d': '每一次浏览器下载都会写入本地清单，不用手动整理。',
-      'why.f2t': '重复识别', 'why.f2d': '比对文件名与文件大小，自动忽略常见的「(1)」重复后缀。',
-      'why.f3t': '弹窗确认', 'why.f3d': '命中重复立即弹窗，由你决定取消还是继续，决定权始终在你手里。',
-      'why.f4t': '本地优先', 'why.f4d': '记录只留在浏览器本地，不经过任何服务器，随时可以一键清空。',
-      'live.title': '一次下载，一次提醒', 'live.desc': '下面展示下载时真实会出现的样子。插件在后台运行，只在重复下载时跳出来问一句。',
-      'live.c1t': '第一次下载 · 静默记录', 'live.c1d': '像平时一样下载文件，插件不打断你，只把这个文件记进本地清单。',
-      'live.c2t': '再次下载 · 弹窗确认', 'live.c2d': '同名同大小的文件再次出现时，弹窗告诉你上次是什么时候下载的。',
-      'live.recorded': '已记录到本地清单', 'live.note': '静态页面仅作展示；真实提醒由安装在浏览器中的扩展完成。',
-      'start.title': '装好之后，下载照旧，重复多问一句', 'start.desc': '插件会按你的系统语言自动匹配版本，加载后像往常一样下载就好。',
-      'start.s1t': '下载插件', 'start.s1d': '页面会自动识别你的系统语言并匹配对应版本，下载后解压到一个固定的文件夹。', 'start.s1tag': '自动匹配语言',
-      'start.s2t': '加载到浏览器', 'start.s2d': '打开 chrome://extensions，开启开发者模式，选择「加载已解压的扩展程序」。', 'start.s2tag': 'Chrome / Edge',
-      'start.s3t': '正常下载', 'start.s3d': '遇到重复文件时弹窗会问你一句：取消就阻止，继续才保存。', 'start.s3tag': '取消或继续',
-      'dl.flag': 'AUTO', 'dl.sub': '根据系统语言自动匹配',
-      'dl.title': '下载浏览器插件', 'dl.desc': '网页语言会自动匹配对应的插件版本，不需要自己选择。', 'dl.btn': '下载插件',
+      'kicker.why': 'DOWNLOAD SMARTER', 'kicker.faq': 'DOWNLOAD FAQ',
       'faq.title': '常见问题',
       'faq.q1': '下载记录保存在哪里？', 'faq.a1': '只保存在当前浏览器的扩展本地存储中，不会上传到任何服务器。',
       'faq.q2': '怎么判断是「同一个文件」？', 'faq.a2': '比对文件名和文件大小，并忽略浏览器自动添加的「(1)」一类后缀；大小明显不同则视为不同文件。',
       'faq.q3': '选择取消后，文件还会被保存吗？', 'faq.a3': '不会。插件会先暂停这次下载，只有你选择继续时才会恢复同一个下载任务并正常保存，不会重新请求链接，也不会损坏文件。',
-      'faq.q4': '支持哪些浏览器？', 'faq.a4': '基于 Chrome Manifest V3 开发，支持 Chrome、Edge 等 Chromium 内核浏览器。',
-      'faq.q5': '不想记录了怎么办？', 'faq.a5': '点击浏览器工具栏里的插件图标，可以暂停检测，或一键清空全部本地记录。',
+      'why.title': '围绕下载设计，重复一眼就知道',
+      'egg.text': '被你找到了 · 下载愉快！',
       footer: 'DupGuard · MIT License · BugDealer996',
       title: 'DupGuard · 重复下载提醒',
       description: '浏览器扩展：自动记录下载过的文件，再次下载相同文件时弹窗确认，取消即阻止，继续才保存。'
     },
     en: {
-      'nav.why': 'Features', 'nav.live': 'Demo', 'nav.use': 'Download', 'nav.faq': 'FAQ', 'nav.github': 'GitHub',
+      'nav.why': 'Features', 'nav.use': 'Download', 'nav.faq': 'FAQ', 'nav.github': 'GitHub',
       'hero.badge': 'Guard every download',
       'hero.title1': 'Before you download again,', 'hero.title2': 'ask first.',
       'hero.desc': 'Every download is quietly recorded. When the same file name and size show up again, the extension asks: cancel stops this download, continue resumes the original one and saves it normally. Simple as that.',
-      'hero.note': 'Every download logged · Never uploaded · Clear anytime', 'hero.logged': 'Saved to your download list',
+      'hero.note': 'Every download logged · Never uploaded · Clear anytime',
+      'lab.title': 'DupGuard · Download Lab', 'lab.tag': 'Try it yourself', 'lab.live': 'Live demo',
+      'track.1': 'Download', 'track.2': 'Record', 'track.3': 'Alert',
+      'lab.file': 'project_assets_v2.zip', 'lab.size': '15.8 MB · last on 12-08 14:32', 'lab.recorded': 'Recorded',
+      'lab.hint': 'Tap the button and see what happens on a repeat download', 'lab.start': 'Download again', 'lab.again': 'Try again',
+      'lab.yourTurn': 'Got it? Now try it yourself', 'lab.auto': 'Watch how it works first…',
+      'lab.statDownloads': 'Downloads', 'lab.statSaved': 'Saved', 'lab.times': '',
+      'lab.downloading': 'Downloading…',
+      'lab.cancelTitle': 'Download stopped', 'lab.cancelDesc': 'Nothing was saved — 15.8 MB of disk space stays yours.',
+      'lab.continueTitle': 'Saved normally', 'lab.continueDesc': 'The original download was resumed, so the file is intact.',
+      'mock.heading': 'You already downloaded this file',
+      'mock.question': 'Cancel stops this download; Continue resumes it and saves the file normally.',
+      'mock.cancel': 'Cancel download', 'mock.continue': 'Continue anyway',
       'strip.t1': 'Logged on download', 'strip.d1': 'Every download stays in a local list',
       'strip.t2': 'Flagged on repeat', 'strip.d2': 'Same name and size are matched automatically',
       'strip.t3': 'You stay in control', 'strip.d3': 'Cancel blocks it, continue saves it',
-      'feature.log1': 'setup.exe', 'feature.log2': 'design-assets.zip', 'feature.log3': 'project_assets_v2.zip',
-      'feature.logged': 'Logged', 'feature.dupShort': 'Duplicate',
-      'demo.manager': 'Downloads', 'demo.badgeDone': 'Completed',
       'cta.primary': 'Download extension', 'cta.source': 'View source',
       'btn.downloading': 'Downloading…', 'btn.done': 'Started',
       'cta.title': 'Make every download count', 'cta.desc': 'No account, no setup. Once installed, every download is remembered.',
       'cta.note': 'Logs every download · No upload · MIT licensed',
-      'kicker.why': 'DOWNLOAD SMARTER', 'kicker.live': 'DOWNLOAD FLOW',
-      'kicker.start': 'START DOWNLOADING', 'kicker.faq': 'DOWNLOAD FAQ',
-      'mock.title': 'DupGuard · Confirm download', 'mock.tag': 'Duplicate detected',
-      'mock.heading': 'You already downloaded this file', 'mock.times': 'Downloaded 3 times',
-      'mock.file1': 'project_assets_v2.zip', 'mock.file2': 'Source: example.com', 'mock.last': 'Last: 12-08 14:32',
-      'mock.question': 'Cancel stops this download; Continue resumes it and saves the file normally.',
-      'mock.cancel': 'Cancel download', 'mock.continue': 'Continue anyway', 'mock.dup': 'Duplicate',
-      'mock.foot': 'Records stay in your browser only · nothing is uploaded',
-      'demo.hint': 'Tap a button below and see what happens', 'demo.reset': 'Try again',
-      'demo.cancelTitle': 'Download stopped', 'demo.cancelDesc': 'Nothing was saved — disk space stays yours.',
-      'demo.continueTitle': 'Saved normally', 'demo.continueDesc': 'The original download was resumed, so the file is intact.',
-      'why.title': 'Built around your downloads', 'why.desc': 'No sign-in, no upload, no interruption. One extra question at the exact moment each download happens.',
-      'why.f1t': 'Auto record', 'why.f1d': 'Every browser download is written to a local list. No manual work needed.',
-      'why.f2t': 'Smart matching', 'why.f2d': 'Compares file names and sizes, ignoring common "(1)" suffixes added by the browser.',
-      'why.f3t': 'Ask first', 'why.f3d': 'A popup appears on a match. You decide whether to cancel or continue.',
-      'why.f4t': 'Local by default', 'why.f4d': 'Records stay in your browser, never touch a server, and can be cleared in one click.',
-      'live.title': 'One download, one prompt', 'live.desc': 'Here is what really happens during a download. The extension stays quiet until a duplicate shows up.',
-      'live.c1t': 'First download · Quietly recorded', 'live.c1d': 'Download as usual. Nothing interrupts you; the file just gets added to the local list.',
-      'live.c2t': 'Second download · Confirmation', 'live.c2d': 'When the same name and size appear again, the popup tells you when it was last downloaded.',
-      'live.recorded': 'Saved to the local list', 'live.note': 'This static page is for preview only; real prompts come from the installed extension.',
-      'start.title': 'Keep downloading, ask only on duplicates', 'start.desc': 'The extension matches your system language automatically. Load it and download like normal.',
-      'start.s1t': 'Get the extension', 'start.s1d': 'The page detects your system language and downloads the matching version. Unzip it into a permanent folder.', 'start.s1tag': 'Auto-matched',
-      'start.s2t': 'Load it in the browser', 'start.s2d': 'Open chrome://extensions, turn on Developer mode, then click Load unpacked.', 'start.s2tag': 'Chrome / Edge',
-      'start.s3t': 'Download as usual', 'start.s3d': 'On a duplicate, a popup asks you: cancel blocks it, continue saves it.', 'start.s3tag': 'Cancel or continue',
-      'dl.flag': 'AUTO', 'dl.sub': 'Matched to your system language',
-      'dl.title': 'Download the extension', 'dl.desc': 'The extension version is matched to your page language automatically. No choosing needed.', 'dl.btn': 'Download extension',
+      'kicker.why': 'DOWNLOAD SMARTER', 'kicker.faq': 'DOWNLOAD FAQ',
       'faq.title': 'Common questions',
       'faq.q1': 'Where are download records stored?', 'faq.a1': 'Only in the current browser\'s local extension storage. Nothing is uploaded to any server.',
       'faq.q2': 'How do you define "the same file"?', 'faq.a2': 'We compare the file name and size, ignoring suffixes like "(1)" added by the browser. Clearly different sizes count as different files.',
       'faq.q3': 'If I cancel, is the file still saved?', 'faq.a3': 'No. The extension pauses the download first. Only Continue resumes the same task and saves it normally — no second request and no risk of a corrupted file.',
-      'faq.q4': 'Which browsers are supported?', 'faq.a4': 'Built on Chrome Manifest V3, so it works in Chrome, Edge, and other Chromium-based browsers.',
-      'faq.q5': 'What if I want to stop recording?', 'faq.a5': 'Click the toolbar icon to pause detection or clear all local records with one button.',
+      'why.title': 'Built around your downloads',
+      'egg.text': 'You found it · happy downloading!',
       footer: 'DupGuard · MIT License · BugDealer996',
       title: 'DupGuard · Duplicate Download Guard',
       description: 'A browser extension that remembers downloads and asks before saving the same file again. Cancel blocks it; continue saves it.'
@@ -110,16 +78,20 @@
 
   const systemLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
   let lang = systemLang.startsWith('zh') ? 'zh' : 'en';
-  let demoOutcome = null;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
 
-  function paintOutcome() {
-    const outcome = document.getElementById('demoOutcome');
-    if (!outcome || !demoOutcome) return;
+  let downloads = 0;
+  let saved = 0;
+  let busy = false;
+  let resultKind = null;
+
+  function paintResult() {
+    const result = $('labResult');
+    if (!result || !resultKind) return;
     const pack = dict[lang];
-    document.getElementById('demoOutcomeTitle').textContent =
-      pack[demoOutcome === 'cancel' ? 'demo.cancelTitle' : 'demo.continueTitle'];
-    document.getElementById('demoOutcomeDesc').textContent =
-      pack[demoOutcome === 'cancel' ? 'demo.cancelDesc' : 'demo.continueDesc'];
+    $('labResultTitle').textContent = pack[resultKind === 'cancel' ? 'lab.cancelTitle' : 'lab.continueTitle'];
+    $('labResultDesc').textContent = pack[resultKind === 'cancel' ? 'lab.cancelDesc' : 'lab.continueDesc'];
   }
 
   function apply(nextLang) {
@@ -130,27 +102,177 @@
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.content = pack.description;
     document.querySelectorAll('[data-i18n]').forEach((el) => {
-      if (el.closest('.loading')) return;
       const value = pack[el.dataset.i18n];
       if (value !== undefined) el.textContent = value;
     });
     const zip = lang === 'zh' ? 'downloads/dupguard-zh-CN.zip' : 'downloads/dupguard-en-US.zip';
-    ['primaryDownload', 'ctaPrimary', 'cardDownload'].forEach((id) => {
-      const el = document.getElementById(id);
+    ['primaryDownload', 'ctaPrimary'].forEach((id) => {
+      const el = $(id);
       if (el) el.href = zip;
     });
-    const toggle = document.getElementById('langToggle');
+    const toggle = $('langToggle');
     if (toggle) {
       toggle.textContent = lang === 'zh' ? 'EN' : '中';
       toggle.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
     }
-    paintOutcome();
+    $('statDownloads').textContent = downloads;
+    $('statSaved').textContent = saved;
+    paintResult();
   }
 
-  document.getElementById('langToggle').addEventListener('click', () => {
-    apply(lang === 'zh' ? 'en' : 'zh');
+  $('langToggle').addEventListener('click', () => apply(lang === 'zh' ? 'en' : 'zh'));
+
+  /* ---------- 下载实验台：核心交互 ---------- */
+  const startBtn = $('labStart');
+  const progress = $('labProgress');
+  const labFile = $('labFile');
+  const hint = $('labHint');
+  const confirm = $('labConfirm');
+  const result = $('labResult');
+  const icon = $('labResultIcon');
+
+  function flash(el) {
+    el.classList.remove('flash');
+    void el.offsetWidth;
+    el.classList.add('flash');
+  }
+
+  function showConfirm() {
+    confirm.hidden = false;
+    requestAnimationFrame(() => confirm.classList.add('show'));
+  }
+
+  function hideConfirm() {
+    confirm.classList.remove('show');
+    setTimeout(() => { confirm.hidden = true; }, 200);
+  }
+
+  // 过程轨道：依次点亮「记录 → 检测 → 提醒」
+  const trackNodes = document.querySelectorAll('.track-node');
+  const trackLines = document.querySelectorAll('.track-line');
+  function setStage(n) {
+    trackNodes.forEach((node, i) => {
+      const stage = i + 1;
+      node.classList.toggle('done', stage < n);
+      node.classList.toggle('active', stage === n);
+    });
+    trackLines.forEach((line, i) => line.classList.toggle('on', i + 1 < n));
+  }
+  function resetTrack() {
+    trackNodes.forEach((node) => node.classList.remove('done', 'active'));
+    trackLines.forEach((line) => line.classList.remove('on'));
+  }
+
+  function finish(kind) {
+    resultKind = kind;
+    busy = false;
+    progress.classList.remove('show', 'run');
+    labFile.classList.remove('bump');
+    void labFile.offsetWidth;
+    labFile.classList.add('bump');
+    hint.hidden = true;
+    startBtn.hidden = true;
+    result.hidden = false;
+    result.classList.toggle('stopped', kind === 'cancel');
+    icon.textContent = kind === 'cancel' ? '×' : '✓';
+    downloads += 1;
+    $('statDownloads').textContent = downloads;
+    flash($('statDownloads'));
+    if (kind === 'cancel') {
+      saved += 15.8;
+      $('statSaved').textContent = saved.toFixed(1);
+      flash($('statSaved'));
+      if (!reduced) burstConfetti();
+    }
+    paintResult();
+  }
+
+  function beginDownload() {
+    if (busy) return;
+    busy = true;
+    result.hidden = true;
+    hint.hidden = true;
+    startBtn.hidden = true;
+    progress.hidden = false;
+    resetTrack();
+    setStage(1);
+    requestAnimationFrame(() => {
+      progress.classList.add('show');
+      progress.classList.remove('run');
+      void progress.offsetWidth;
+      progress.classList.add('run');
+    });
+    setTimeout(() => {
+      progress.classList.remove('show');
+      setStage(2);
+      setTimeout(() => { setStage(3); showConfirm(); }, reduced ? 10 : 260);
+    }, reduced ? 10 : 950);
+  }
+
+  function resetLab(customHint) {
+    resultKind = null;
+    result.hidden = true;
+    progress.hidden = false;
+    progress.classList.remove('show', 'run');
+    hint.hidden = false;
+    if (customHint) hint.textContent = customHint;
+    else hint.textContent = dict[lang]['lab.hint'];
+    labFile.classList.remove('bump');
+    startBtn.hidden = false;
+    resetTrack();
+    busy = false;
+  }
+
+  startBtn.addEventListener('click', () => beginDownload());
+
+  $('confirmCancel').addEventListener('click', () => {
+    hideConfirm();
+    setTimeout(() => finish('cancel'), reduced ? 0 : 180);
   });
 
+  $('confirmContinue').addEventListener('click', () => {
+    hideConfirm();
+    setTimeout(() => finish('continue'), reduced ? 0 : 180);
+  });
+
+  $('labAgain').addEventListener('click', () => resetLab());
+
+  /* ---------- 开场自动演示：一打开就看到完整故事 ---------- */
+  if (!reduced) {
+    window.setTimeout(() => {
+      if (busy) return;
+      hint.textContent = dict[lang]['lab.auto'];
+      beginDownload();
+      // 弹出确认后短暂停留，替用户选「取消」，展示省下空间的惊喜
+      window.setTimeout(() => {
+        if (!confirm.hidden) {
+          hideConfirm();
+          window.setTimeout(() => {
+            finish('cancel');
+            // 展示结果后自动复位，把主动权交还用户
+            window.setTimeout(() => resetLab(dict[lang]['lab.yourTurn']), 2400);
+          }, 180);
+        }
+      }, 1900);
+    }, 900);
+  }
+
+  /* ---------- 阅读进度条 ---------- */
+  const progressBar = $('readingProgress');
+  function updateProgress() {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    const pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+    progressBar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  /* ---------- 三步标题逐行入场 ---------- */
+  const titleLines = document.querySelectorAll('.type-line');
+  titleLines.forEach((el, i) => el.classList.add('d' + (i + 1)));
+
+  /* ---------- FAQ 手风琴 ---------- */
   document.querySelectorAll('.faq-item').forEach((item) => {
     item.addEventListener('toggle', () => {
       if (!item.open) return;
@@ -160,52 +282,7 @@
     });
   });
 
-  const demoPrompt = document.getElementById('demoPrompt');
-  if (demoPrompt) {
-    const actions = document.getElementById('demoActions');
-    const progress = document.getElementById('demoProgress');
-    const outcome = document.getElementById('demoOutcome');
-    const reset = document.getElementById('demoReset');
-    const icon = document.getElementById('demoOutcomeIcon');
-
-    function finish(kind) {
-      demoOutcome = kind;
-      actions.hidden = true;
-      progress.hidden = true;
-      progress.classList.remove('run');
-      outcome.hidden = false;
-      outcome.classList.toggle('stopped', kind === 'cancel');
-      icon.textContent = kind === 'cancel' ? '×' : '✓';
-      paintOutcome();
-    }
-
-    demoPrompt.querySelectorAll('[data-demo]').forEach((button) => {
-      button.addEventListener('click', () => {
-        if (button.dataset.demo === 'cancel') {
-          finish('cancel');
-          return;
-        }
-        actions.hidden = true;
-        outcome.hidden = true;
-        progress.hidden = false;
-        progress.classList.remove('run');
-        void progress.offsetWidth;
-        progress.classList.add('run');
-        window.setTimeout(() => {
-          if (!progress.hidden) finish('continue');
-        }, 950);
-      });
-    });
-
-    reset.addEventListener('click', () => {
-      demoOutcome = null;
-      outcome.hidden = true;
-      progress.hidden = true;
-      progress.classList.remove('run');
-      actions.hidden = false;
-    });
-  }
-
+  /* ---------- 入场观察 ---------- */
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
@@ -220,42 +297,108 @@
     revealEls.forEach((el) => el.classList.add('in'));
   }
 
-  const card = document.querySelector('.hero-card');
+  /* ---------- 磁吸按钮 ---------- */
   const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
-  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (card && finePointer && !reducedMotion) {
-    card.addEventListener('pointermove', (event) => {
-      const rect = card.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - .5;
-      const y = (event.clientY - rect.top) / rect.height - .5;
-      card.style.setProperty('--rx', (-y * 7).toFixed(2) + 'deg');
-      card.style.setProperty('--ry', (x * 9).toFixed(2) + 'deg');
-      card.classList.add('tilting');
-    });
-    card.addEventListener('pointerleave', () => {
-      card.style.setProperty('--rx', '0deg');
-      card.style.setProperty('--ry', '0deg');
-      card.classList.remove('tilting');
+  if (finePointer && !reduced) {
+    document.querySelectorAll('.magnetic').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+        const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+        el.style.transform = 'translate(' + (dx * 6).toFixed(1) + 'px,' + (dy * 5).toFixed(1) + 'px)';
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
     });
   }
 
+  /* ---------- 按钮点击涟漪 ---------- */
+  document.querySelectorAll('.btn, .lab-start').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      const r = el.getBoundingClientRect();
+      const size = Math.max(r.width, r.height);
+      const span = document.createElement('span');
+      span.className = 'ripple';
+      span.style.width = span.style.height = size + 'px';
+      span.style.left = (e.clientX - r.left - size / 2) + 'px';
+      span.style.top = (e.clientY - r.top - size / 2) + 'px';
+      el.appendChild(span);
+      setTimeout(() => span.remove(), 620);
+    });
+  });
+
+  /* ---------- 下载按钮反馈 ---------- */
   ['primaryDownload', 'ctaPrimary'].forEach((id) => {
-    const button = document.getElementById(id);
-    if (!button || button.classList.contains('loading')) return;
+    const button = $(id);
+    if (!button) return;
     const label = button.querySelector('span');
     if (!label) return;
     button.addEventListener('click', () => {
-      button.classList.remove('loading');
-      void button.offsetWidth;
-      button.classList.add('loading');
       label.textContent = dict[lang]['btn.downloading'];
-      window.setTimeout(() => { label.textContent = dict[lang]['btn.done']; }, 900);
-      window.setTimeout(() => {
-        button.classList.remove('loading');
-        label.textContent = dict[lang][label.dataset.i18n] || dict[lang]['cta.primary'];
-      }, 1700);
+      setTimeout(() => { label.textContent = dict[lang]['btn.done']; }, 800);
+      setTimeout(() => { label.textContent = dict[lang]['cta.primary']; }, 1600);
     });
   });
+
+  /* ---------- 实验台鼠标跟随倾斜 ---------- */
+  const lab = $('lab');
+  if (lab && finePointer && !reduced) {
+    lab.addEventListener('pointermove', (e) => {
+      const r = lab.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5;
+      const y = (e.clientY - r.top) / r.height - .5;
+      lab.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg');
+      lab.style.setProperty('--ry', (x * 7).toFixed(2) + 'deg');
+      lab.classList.add('tilting');
+    });
+    lab.addEventListener('pointerleave', () => {
+      lab.style.setProperty('--rx', '0deg');
+      lab.style.setProperty('--ry', '0deg');
+      lab.classList.remove('tilting');
+    });
+  }
+
+  /* ---------- 彩蛋：连点 logo 5 次 ---------- */
+  const brand = $('brand');
+  const toast = $('eggToast');
+  let clicks = 0;
+  let clickTimer = null;
+  brand.addEventListener('click', (e) => {
+    e.preventDefault();
+    clicks += 1;
+    clearTimeout(clickTimer);
+    clickTimer = setTimeout(() => { clicks = 0; }, 1200);
+    if (clicks >= 5) {
+      clicks = 0;
+      brand.classList.remove('pop');
+      void brand.offsetWidth;
+      brand.classList.add('pop');
+      toast.textContent = dict[lang]['egg.text'];
+      toast.hidden = false;
+      requestAnimationFrame(() => toast.classList.add('show'));
+      if (!reduced) burstConfetti(28);
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => { toast.hidden = true; }, 300);
+      }, 2200);
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    }
+  });
+
+  function burstConfetti(count) {
+    const layer = $('confettiLayer');
+    const colors = ['#3b5bfe', '#8aa1ff', '#2f4ce0', '#22a06b', '#ffb020', '#ff5c7a'];
+    const n = count || 16;
+    for (let i = 0; i < n; i++) {
+      const p = document.createElement('i');
+      p.className = 'confetti';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.background = colors[i % colors.length];
+      p.style.animationDuration = (1.4 + Math.random() * 1.2) + 's';
+      p.style.animationDelay = (Math.random() * .25) + 's';
+      layer.appendChild(p);
+      setTimeout(() => p.remove(), 3000);
+    }
+  }
 
   apply(lang);
 })();
