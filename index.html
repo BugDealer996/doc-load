@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DupGuard · 重复下载提醒</title>
 <meta name="description" content="浏览器扩展：自动记录下载过的文件，再次下载相同文件时弹窗确认，取消即阻止，继续才保存。">
-<link rel="icon" href="favicon.svg?v=5" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261209g">
+<link rel="icon" href="favicon.svg?v=6" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=20261209h">
 </head>
 <body>
 
@@ -90,7 +90,7 @@
 
       <div class="lab-confirm" id="labConfirm" hidden>
         <div class="lab-confirm-card">
-          <span class="lab-confirm-icon">↓</span>
+          <span class="lab-confirm-icon" aria-hidden="true"><svg class="ring-svg anim" viewBox="0 0 64 64" aria-hidden="true"><rect class="ring-seg" style="--i:0" x="28.5" y="8" width="7" height="17" rx="3.5" fill="#dbe4ff" transform="rotate(0 32 32)"/><rect class="ring-seg" style="--i:1" x="28.5" y="8" width="7" height="17" rx="3.5" fill="#c2d0ff" transform="rotate(36 32 32)"/><rect class="ring-seg" style="--i:2" x="28.5" y="8" width="7" height="17" rx="3.5" fill="#a4b8ff" transform="rotate(72 32 32)"/><rect class="ring-seg" style="--i:3" x="28.5" y="8" width="7" height="17" rx="3.5" fill="#7f9bff" transform="rotate(108 32 32)"/><rect class="ring-seg" style="--i:4" x="28.5" y="8" width="7" height="17" rx="3.5" fill="#5a78ff" transform="rotate(144 32 32)"/><rect class="ring-seg" style="--i:5" x="28.5" y="8" width="7" height="17" rx="3.5" fill="#3b5bfe" transform="rotate(180 32 32)"/><rect class="ring-seg" style="--i:6" x="28.5" y="8" width="7" height="17" rx="3.5" fill="#3451e8" transform="rotate(216 32 32)"/><rect class="ring-seg" style="--i:7" x="28.5" y="8" width="7" height="17" rx="3.5" fill="#4a67fa" transform="rotate(252 32 32)"/><rect class="ring-seg" style="--i:8" x="28.5" y="8" width="7" height="17" rx="3.5" fill="#7893ff" transform="rotate(288 32 32)"/><rect class="ring-seg" style="--i:9" x="28.5" y="8" width="7" height="17" rx="3.5" fill="#aec0ff" transform="rotate(324 32 32)"/></svg></span>
           <strong data-i18n="mock.heading">这个文件已经下载过</strong>
           <p data-i18n="mock.question">取消会中止本次下载，继续则沿用原下载正常保存文件。</p>
           <div class="lab-confirm-actions">
@@ -145,6 +145,6 @@
 <div class="toast" id="eggToast" hidden></div>
 <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
 
-<script src="app.js?v=20261209g"></script>
+<script src="app.js?v=20261209h"></script>
 </body>
 </html>
