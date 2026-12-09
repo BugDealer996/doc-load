@@ -2,7 +2,7 @@
    one frosted sheet, brand blue only on the icon and accents, capsule buttons. */
 :root {
   color-scheme: light dark;
-  --brand: #4363f5; --brand: light-dark(#4363f5, #6f8aff);
+  --brand: #3b5bfe; --brand: light-dark(#3b5bfe, #7b95ff);
   --green: #16a265; --green: light-dark(#16a265, #3ddb91);
   --ink: #0f1115; --ink: light-dark(#0f1115, #f3f5fb);
   --ink-2: #2f3135; --ink-2: light-dark(#2f3135, #cfd5e4);
@@ -51,7 +51,7 @@ body::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 4px; }
   display: grid; place-items: center; width: 44px; height: 44px; flex: none;
   color: var(--brand);
 }
-.mark svg { width: 27px; height: 27px; }
+.mark svg { width: 34px; height: 34px; }
 .head-text strong { display: block; font-size: 16px; font-weight: 750; color: var(--ink); }
 .head-text small { display: block; margin-top: 2px; color: var(--muted); font-size: 11.5px; }
 
