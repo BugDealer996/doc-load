@@ -2,9 +2,16 @@
   "manifest_version": 3,
   "name": "__NAME__",
   "short_name": "__SHORT__",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "__DESC__",
-  "permissions": ["downloads", "storage", "windows", "tabs"],
+  "permissions": ["downloads", "storage", "windows", "tabs", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "web_accessible_resources": [
+    {
+      "resources": ["confirm.html", "confirm.css", "confirm.js", "strings.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
   "background": {
     "service_worker": "background.js"
   },
