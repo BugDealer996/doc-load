@@ -10,46 +10,15 @@
   // sitting behind the card.
   if (window.parent !== window) document.body.classList.add('embedded');
 
-  function formatSize(bytes) {
-    const n = Number(bytes) || 0;
-    if (n <= 0) return t.unknown || 'Unknown';
-    if (n < 1024) return n + ' B';
-    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
-    if (n < 1024 * 1024 * 1024) return (n / 1024 / 1024).toFixed(1) + ' MB';
-    return (n / 1024 / 1024 / 1024).toFixed(2) + ' GB';
-  }
+  const PETAL_COLORS = ['#b9c9ff', '#8aa1ff', '#6f8bff', '#3b5bfe', '#c7d5ff', '#9db4ff'];
 
-  function formatTime(ms) {
-    if (!ms) return t.unknown || 'Unknown';
-    try {
-      return new Intl.DateTimeFormat(t.locale || 'zh-CN', {
-        year: 'numeric', month: '2-digit', day: '2-digit',
-        hour: '2-digit', minute: '2-digit'
-      }).format(new Date(ms));
-    } catch (e) {
-      return new Date(ms).toLocaleString();
-    }
-  }
-
-  function applyText(request) {
+  function applyText() {
     document.documentElement.lang = t.locale || 'zh-CN';
     document.title = t.confirmHeading || 'Duplicate download';
-    $('tag').textContent = t.confirmTag || '';
-    $('countLabel').textContent = t.countLabel || '';
-    $('countBadge').textContent = (request.count || 1) + ' ' + (t.times || '');
     $('heading').textContent = t.confirmHeading || '';
-    $('sub').textContent = t.confirmSub || '';
-    $('fileName').textContent = request.name || t.unknown || 'Unknown';
-    $('fileName').title = request.name || '';
-    $('fileSize').textContent = formatSize(request.size);
-    $('labelSource').textContent = t.sourceLabel || '';
-    $('labelLast').textContent = t.lastLabel || '';
-    $('source').textContent = request.source || t.unknown || 'Unknown';
-    $('lastTime').textContent = formatTime(request.lastTime);
     $('question').textContent = t.question || '';
     $('cancelBtn').textContent = t.cancelBtn || 'Cancel';
     $('continueBtn').textContent = t.continueBtn || 'Continue';
-    $('foot').textContent = t.foot || '';
   }
 
   function closeWindow(approved) {
@@ -73,15 +42,18 @@
   function celebrate() {
     const layer = $('dgConfettiLayer');
     if (!layer) return;
-    const colors = ['#3b5bfe', '#8aa1ff', '#2f4ce0', '#22a06b', '#ffb020', '#ff5c7a'];
-    for (let i = 0; i < 24; i++) {
+    for (let i = 0; i < 22; i++) {
       const p = document.createElement('i');
       p.style.left = Math.random() * 100 + '%';
-      p.style.background = colors[i % colors.length];
-      p.style.animationDuration = (1.4 + Math.random() * 1.2) + 's';
-      p.style.animationDelay = (Math.random() * .25) + 's';
+      p.style.background = PETAL_COLORS[i % PETAL_COLORS.length];
+      p.style.setProperty('--w', (5 + Math.random() * 5).toFixed(1) + 'px');
+      p.style.setProperty('--h', (7 + Math.random() * 6).toFixed(1) + 'px');
+      p.style.setProperty('--sway', (12 + Math.random() * 34).toFixed(0) + 'px');
+      p.style.setProperty('--r', (140 + Math.random() * 220).toFixed(0) + 'deg');
+      p.style.setProperty('--dur', (2.2 + Math.random() * 1.2).toFixed(2) + 's');
+      p.style.setProperty('--delay', (Math.random() * .3).toFixed(2) + 's');
       layer.appendChild(p);
-      setTimeout(() => p.remove(), 3000);
+      setTimeout(() => p.remove(), 4000);
     }
   }
 
@@ -91,7 +63,7 @@
     chrome.runtime.sendMessage({ type: 'decide', id: id, approve: approve }, () => {
       if (!approve && window.parent === window && !reduced) {
         celebrate();
-        setTimeout(() => closeWindow(false), 900);
+        setTimeout(() => closeWindow(false), 1000);
         return;
       }
       closeWindow(approve);
@@ -106,11 +78,11 @@
     const request = response && response.request;
     if (!request) {
       $('heading').textContent = t.notFound || 'Already handled.';
-      $('sub').textContent = '';
+      $('question').textContent = '';
       setTimeout(() => closeWindow(true), 1200);
       return;
     }
-    applyText(request);
+    applyText();
     requestAnimationFrame(() => $('overlay').classList.add('in'));
   });
 })();
