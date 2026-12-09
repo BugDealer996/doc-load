@@ -1,4 +1,6 @@
 (function () {
+  document.documentElement.classList.add('js');
+
   const dict = {
     zh: {
       'nav.why': '功能', 'nav.live': '演示', 'nav.use': '下载', 'nav.faq': '问答', 'nav.github': 'GitHub',
@@ -13,6 +15,7 @@
       'feature.logged': '已记录', 'feature.dupShort': '重复',
       'demo.manager': '下载管理器', 'demo.badgeDone': '已完成',
       'cta.primary': '下载插件', 'cta.source': '查看源码',
+      'btn.downloading': '正在下载…', 'btn.done': '已开始下载',
       'cta.title': '让每一次下载都值得', 'cta.desc': '不需要账号，不需要配置。装好之后，每一次下载都会被好好记着。',
       'cta.note': '记录每次下载 · 不上传 · MIT 开源',
       'kicker.why': 'DOWNLOAD SMARTER', 'kicker.live': 'DOWNLOAD FLOW',
@@ -64,6 +67,7 @@
       'feature.logged': 'Logged', 'feature.dupShort': 'Duplicate',
       'demo.manager': 'Downloads', 'demo.badgeDone': 'Completed',
       'cta.primary': 'Download extension', 'cta.source': 'View source',
+      'btn.downloading': 'Downloading…', 'btn.done': 'Started',
       'cta.title': 'Make every download count', 'cta.desc': 'No account, no setup. Once installed, every download is remembered.',
       'cta.note': 'Logs every download · No upload · MIT licensed',
       'kicker.why': 'DOWNLOAD SMARTER', 'kicker.live': 'DOWNLOAD FLOW',
@@ -126,6 +130,7 @@
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.content = pack.description;
     document.querySelectorAll('[data-i18n]').forEach((el) => {
+      if (el.closest('.loading')) return;
       const value = pack[el.dataset.i18n];
       if (value !== undefined) el.textContent = value;
     });
@@ -200,6 +205,57 @@
       actions.hidden = false;
     });
   }
+
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      });
+    }, { threshold: .1 });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('in'));
+  }
+
+  const card = document.querySelector('.hero-card');
+  const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (card && finePointer && !reducedMotion) {
+    card.addEventListener('pointermove', (event) => {
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      card.style.setProperty('--rx', (-y * 7).toFixed(2) + 'deg');
+      card.style.setProperty('--ry', (x * 9).toFixed(2) + 'deg');
+      card.classList.add('tilting');
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+      card.classList.remove('tilting');
+    });
+  }
+
+  ['primaryDownload', 'ctaPrimary'].forEach((id) => {
+    const button = document.getElementById(id);
+    if (!button || button.classList.contains('loading')) return;
+    const label = button.querySelector('span');
+    if (!label) return;
+    button.addEventListener('click', () => {
+      button.classList.remove('loading');
+      void button.offsetWidth;
+      button.classList.add('loading');
+      label.textContent = dict[lang]['btn.downloading'];
+      window.setTimeout(() => { label.textContent = dict[lang]['btn.done']; }, 900);
+      window.setTimeout(() => {
+        button.classList.remove('loading');
+        label.textContent = dict[lang][label.dataset.i18n] || dict[lang]['cta.primary'];
+      }, 1700);
+    });
+  });
 
   apply(lang);
 })();
