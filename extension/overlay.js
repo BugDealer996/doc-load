@@ -17,8 +17,8 @@
       'backdrop-filter:blur(7px)!important;display:grid!important;place-items:center!important;',
       'padding:24px!important;font-family:inherit}',
       '#dg-inpage-overlay iframe{width:min(440px,100%)!important;height:min(640px,92vh)!important;',
-      'border:0!important;border-radius:22px!important;background:transparent!important;',
-      'box-shadow:0 30px 90px rgba(0,0,0,.32)!important}'
+      'border:0!important;border-radius:0!important;background:transparent!important;',
+      'box-shadow:none!important}'
     ].join('');
 
     const wrap = document.createElement('div');
