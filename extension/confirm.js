@@ -12,11 +12,17 @@
 
   const PETAL_COLORS = ['#b9c9ff', '#8aa1ff', '#6f8bff', '#3b5bfe', '#c7d5ff', '#9db4ff'];
 
-  function applyText() {
+  function applyText(batch) {
+    const items = (batch && batch.items) || [];
     document.documentElement.lang = t.locale || 'zh-CN';
     document.title = t.confirmHeading || 'Duplicate download';
-    $('heading').textContent = t.confirmHeading || '';
-    $('question').textContent = t.question || '';
+    if (items.length > 1) {
+      $('heading').textContent = (t.batchHeading || '{n} duplicate downloads').replace('{n}', items.length);
+      $('question').textContent = (t.batchQuestion || 'Cancel blocks all {n} downloads; Continue saves them all normally.').replace('{n}', items.length);
+    } else {
+      $('heading').textContent = t.confirmHeading || '';
+      $('question').textContent = t.question || '';
+    }
     $('cancelBtn').textContent = t.cancelBtn || 'Cancel';
     $('continueBtn').textContent = t.continueBtn || 'Continue';
   }
@@ -82,7 +88,7 @@
       setTimeout(() => closeWindow(true), 1200);
       return;
     }
-    applyText();
+    applyText(request);
     requestAnimationFrame(() => $('overlay').classList.add('in'));
   });
 })();
