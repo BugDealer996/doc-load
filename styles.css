@@ -183,9 +183,6 @@ h1 { margin: 22px 0 18px; font-size: clamp(38px, 4.2vw, 54px); line-height: 1.16
 .lab-stats { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #eef1f8; background: rgba(255,255,255,.6); }
 .lab-stats > div { display: flex; align-items: baseline; justify-content: center; gap: 5px; padding: 14px 8px; color: var(--muted); font-size: 11px; }
 .lab-stats > div + div { border-left: 1px solid #eef1f8; }
-.stat-ico { display: inline-flex; align-items: center; color: var(--blue); transform: translateY(1px); }
-.stat-ico svg { width: 15px; height: 15px; }
-.stat-ico.save { color: #22a06b; }
 .lab-stats strong { font-size: 21px; font-weight: 800; color: var(--blue); font-variant-numeric: tabular-nums; }
 .lab-stats > div:nth-child(2) strong { color: #22a06b; }
 .lab-stats strong.flash { animation: num-flash .5s ease; }
