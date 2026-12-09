@@ -113,6 +113,27 @@ async function openConfirmWindow(request) {
   });
 }
 
+async function showConfirm(request) {
+  try {
+    const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
+    const tab = tabs && tabs[0];
+    if (tab && tab.id && !/^(chrome|edge|about|view-source):/i.test(tab.url || '')) {
+      await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['overlay.js'] });
+      request.overlayTabId = tab.id;
+      const pending = await getPending();
+      const index = pending.findIndex((p) => p.id === request.id);
+      if (index >= 0) {
+        pending[index].overlayTabId = tab.id;
+        await setPending(pending);
+      }
+      return;
+    }
+  } catch (e) {
+    console.warn('DG in-page overlay failed, falling back to popup', e);
+  }
+  await openConfirmWindow(request);
+}
+
 async function processQueue() {
   const pending = await getPending();
   if (!pending.length || pending.some((p) => p.active)) return;
@@ -120,7 +141,7 @@ async function processQueue() {
   request.active = true;
   request.createdAt = Date.now();
   await setPending(pending);
-  await openConfirmWindow(request);
+  await showConfirm(request);
 }
 
 async function resolveDecision(id, approve) {
@@ -134,6 +155,13 @@ async function resolveDecision(id, approve) {
   pending.splice(index, 1);
   await setPending(pending);
   await setWindowId(null);
+  if (request.overlayTabId) {
+    try {
+      await chrome.tabs.sendMessage(request.overlayTabId, { type: 'dg-close' });
+    } catch (e) {
+      /* tab is gone; overlay went with it */
+    }
+  }
 
   if (approve) {
     // Resume the ORIGINAL download so Chrome keeps the bytes it already received.
@@ -232,6 +260,12 @@ chrome.windows.onRemoved.addListener(async (windowId) => {
   }
 });
 
+chrome.tabs.onRemoved.addListener(async (tabId) => {
+  const pending = await getPending();
+  const active = pending.find((p) => p.active && p.overlayTabId === tabId);
+  if (active) await resolveDecision(active.id, true);
+});
+
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   (async () => {
     try {
@@ -239,6 +273,9 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         const pending = await getPending();
         const request = pending.find((p) => p.id === message.id) || null;
         sendResponse({ request });
+      } else if (message.type === 'getActiveRequest') {
+        const pending = await getPending();
+        sendResponse({ request: pending.find((p) => p.active) || null });
       } else if (message.type === 'decide') {
         await resolveDecision(message.id, message.approve === true);
         sendResponse({ ok: true });
@@ -282,6 +319,21 @@ chrome.runtime.onInstalled.addListener(async () => {
     if (items && items[0] && items[0].paused && items[0].state === 'in_progress') kept.push(request);
   }
   if (kept.length !== pending.length) await setPending(kept);
+
+  const overlayRequest = kept.find((p) => p.active && p.overlayTabId);
+  if (overlayRequest) {
+    let tabExists = false;
+    try {
+      await chrome.tabs.get(overlayRequest.overlayTabId);
+      tabExists = true;
+    } catch (e) {
+      /* tab was closed */
+    }
+    if (!tabExists) {
+      await resolveDecision(overlayRequest.id, true);
+      return;
+    }
+  }
 
   const active = kept.find((p) => p.active);
   if (active) {
