@@ -116,18 +116,23 @@ h1 { margin: 22px 0 18px; font-size: clamp(38px, 4.2vw, 54px); line-height: 1.16
 .lab-track { display: flex; align-items: flex-start; justify-content: space-between; padding: 18px 34px 4px; }
 .track-node { display: flex; flex-direction: column; align-items: center; gap: 7px; flex: none; width: 46px; }
 .track-dot {
-  width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%;
+  position: relative; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%;
   background: #eef1f8; color: #b0b8c8; font-size: 12px; font-weight: 800;
-  transition: background .35s ease, color .35s ease, transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
+  transition: background .35s ease, color .35s ease, transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
 }
+.track-dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--blue); opacity: 0; pointer-events: none; }
 .track-label { color: #b0b8c8; font-size: 10px; font-weight: 650; transition: color .35s ease; }
-.track-node.done .track-dot { background: var(--blue); color: #fff; box-shadow: 0 6px 14px rgba(59,91,254,.3); }
+.track-node.done .track-dot { background: var(--blue); color: #fff; box-shadow: 0 6px 14px rgba(59,91,254,.3); animation: dot-pop .45s cubic-bezier(.2,.8,.2,1); }
+.track-node.done .track-dot::after { animation: shockwave .6s ease-out; }
 .track-node.done .track-label { color: var(--blue); }
-.track-node.active .track-dot { background: var(--blue-soft); color: var(--blue); transform: scale(1.12); box-shadow: 0 0 0 5px rgba(59,91,254,.12); animation: track-beat 1.1s ease-in-out infinite; }
+.track-node.active .track-dot { background: var(--blue-soft); color: var(--blue); transform: scale(1.14); box-shadow: 0 0 0 5px rgba(59,91,254,.12); animation: track-beat 1.1s ease-in-out infinite; }
 .track-node.active .track-label { color: var(--blue); }
+@keyframes dot-pop { 0%{transform:scale(.7)} 55%{transform:scale(1.22)} 100%{transform:scale(1)} }
+@keyframes shockwave { 0%{transform:scale(1);opacity:.8} 100%{transform:scale(2.1);opacity:0} }
 @keyframes track-beat { 0%,100%{box-shadow:0 0 0 5px rgba(59,91,254,.12)} 50%{box-shadow:0 0 0 9px rgba(59,91,254,.02)} }
 .track-line { flex: 1; height: 3px; margin: 14px 4px 0; border-radius: 3px; background: #eef1f8; overflow: hidden; }
-.track-line i { display: block; width: 0; height: 100%; border-radius: 3px; background: var(--blue); transition: width .45s ease; }
+.track-line i { display: block; width: 0; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--blue), #8aa1ff); position: relative; transition: width .5s cubic-bezier(.4,0,.2,1); }
+.track-line i::after { content: ''; position: absolute; right: 0; top: 50%; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 3px rgba(59,91,254,.6); transform: translate(50%,-50%); }
 .track-line.on i { width: 100%; }
 
 .lab-stage { padding: 12px 20px 0; }
@@ -140,10 +145,14 @@ h1 { margin: 22px 0 18px; font-size: clamp(38px, 4.2vw, 54px); line-height: 1.16
 @keyframes file-bump { 0%{transform:scale(1)} 45%{transform:scale(1.03) translateX(3px)} 100%{transform:scale(1)} }
 .lab-file-icon {
   width: 44px; height: 44px; flex: none; display: grid; place-items: center;
-  border-radius: 12px; background: var(--blue); color: #fff;
-  box-shadow: 0 6px 14px rgba(59,91,254,.25);
+  border-radius: 12px; background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 12px rgba(59,91,254,.1);
 }
-.lab-file-icon svg { width: 24px; height: 24px; }
+.lab-file-icon svg { width: 30px; height: 30px; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.lab:hover .lab-file-icon svg { transform: rotate(36deg); }
+.lab-file.bump .lab-file-icon svg { animation: spin-fast .7s cubic-bezier(.2,.8,.2,1); }
+@keyframes spin-fast { from { transform: rotate(0); } to { transform: rotate(360deg); } }
 .lab-file-meta { min-width: 0; flex: 1; }
 .lab-file-meta strong { display: block; font-size: 13.5px; }
 .lab-file-meta small { display: block; margin-top: 4px; color: #9ca3af; font-size: 11px; }
