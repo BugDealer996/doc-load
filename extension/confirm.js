@@ -3,6 +3,7 @@
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search);
   const id = params.get('id') || '';
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // When shown inside the current page overlay, the host page already dims and
   // blurs the background. Drop our own tinted layer so there is no dark frame
@@ -51,12 +52,12 @@
     $('foot').textContent = t.foot || '';
   }
 
-  function closeWindow() {
+  function closeWindow(approved) {
     if (window.parent !== window) {
       // Embedded in the current page: ask the host page to remove the overlay.
       // Never remove the user's real browser window from inside an iframe.
       try {
-        window.parent.postMessage({ type: 'dg-close' }, '*');
+        window.parent.postMessage({ type: 'dg-close', approved: approved === true }, '*');
       } catch (e) {
         /* ignore */
       }
@@ -67,11 +68,33 @@
     });
   }
 
+  // Standalone windows celebrate here; embedded iframes let the host overlay
+  // draw the confetti across the whole tab.
+  function celebrate() {
+    const layer = $('dgConfettiLayer');
+    if (!layer) return;
+    const colors = ['#3b5bfe', '#8aa1ff', '#2f4ce0', '#22a06b', '#ffb020', '#ff5c7a'];
+    for (let i = 0; i < 24; i++) {
+      const p = document.createElement('i');
+      p.style.left = Math.random() * 100 + '%';
+      p.style.background = colors[i % colors.length];
+      p.style.animationDuration = (1.4 + Math.random() * 1.2) + 's';
+      p.style.animationDelay = (Math.random() * .25) + 's';
+      layer.appendChild(p);
+      setTimeout(() => p.remove(), 3000);
+    }
+  }
+
   function decide(approve) {
     $('cancelBtn').disabled = true;
     $('continueBtn').disabled = true;
     chrome.runtime.sendMessage({ type: 'decide', id: id, approve: approve }, () => {
-      closeWindow();
+      if (!approve && window.parent === window && !reduced) {
+        celebrate();
+        setTimeout(() => closeWindow(false), 900);
+        return;
+      }
+      closeWindow(approve);
     });
   }
 
@@ -84,7 +107,7 @@
     if (!request) {
       $('heading').textContent = t.notFound || 'Already handled.';
       $('sub').textContent = '';
-      setTimeout(closeWindow, 1200);
+      setTimeout(() => closeWindow(true), 1200);
       return;
     }
     applyText(request);
