@@ -247,8 +247,21 @@
     return true;
   }
 
+  // 回退：从右往左线性倒退——3 熄灭 → 第二条线退回 → 2 熄灭 → 第一条线退回 → 1 熄灭
+  async function reverseTrack(token) {
+    if (trackNodes[2]) trackNodes[2].classList.remove('active', 'done');
+    if (trackLines[1]) trackLines[1].classList.remove('on');
+    await sleep(reduced ? 10 : 520);
+    if (token !== runToken) return;
+    if (trackNodes[1]) trackNodes[1].classList.remove('done', 'active');
+    if (trackLines[0]) trackLines[0].classList.remove('on');
+    await sleep(reduced ? 10 : 520);
+    if (token !== runToken) return;
+    if (trackNodes[0]) trackNodes[0].classList.remove('done', 'active');
+  }
+
   function resetLab(customHint) {
-    runToken += 1;
+    const token = ++runToken;
     hideConfirm();
     resultKind = null;
     result.hidden = true;
@@ -259,8 +272,8 @@
     else hint.textContent = dict[lang]['lab.hint'];
     labFile.classList.remove('bump');
     startBtn.hidden = false;
-    resetTrack();
     busy = false;
+    reverseTrack(token);
   }
 
   startBtn.addEventListener('click', () => beginDownload());
