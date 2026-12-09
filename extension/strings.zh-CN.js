@@ -2,6 +2,8 @@ window.DG_STRINGS = {
   locale: 'zh-CN',
   confirmTag: '检测到重复下载',
   confirmHeading: '这个文件已经下载过',
+  batchHeading: '检测到 {n} 个重复文件',
+  batchQuestion: '取消会一起阻止这 {n} 个下载，继续则全部正常保存。',
   confirmSub: '为避免重复占用磁盘空间，是否继续下载？',
   fileNameLabel: '文件名称',
   sizeLabel: '文件大小',
