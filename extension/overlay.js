@@ -14,19 +14,23 @@
     style.id = 'dg-inpage-style';
     style.textContent = [
       '#dg-inpage-overlay{position:fixed!important;inset:0!important;z-index:2147483647!important;',
-      'background:rgba(30,45,90,.22)!important;-webkit-backdrop-filter:blur(10px) saturate(140%)!important;',
-      'backdrop-filter:blur(10px) saturate(140%)!important;display:grid!important;place-items:center!important;',
+      'background:rgba(30,45,90,.14)!important;display:grid!important;place-items:center!important;',
       'padding:24px!important;font-family:inherit;opacity:0!important;transition:opacity .26s ease!important}',
       '#dg-inpage-overlay.in{opacity:1!important}',
       '#dg-inpage-overlay.out{opacity:0!important}',
-      '#dg-inpage-overlay iframe{width:min(440px,100%)!important;height:min(640px,92vh)!important;',
+      '#dg-inpage-overlay iframe{width:min(400px,100%)!important;height:min(340px,80vh)!important;',
       'border:0!important;border-radius:0!important;background:transparent!important;',
       'box-shadow:none!important}',
       '#dg-confetti-layer{position:absolute!important;inset:0!important;overflow:hidden!important;',
       'pointer-events:none!important;z-index:2147483648!important}',
-      '#dg-confetti-layer i{position:absolute!important;top:-12px!important;width:8px!important;height:12px!important;',
-      'border-radius:2px!important;animation:dg-confetti-fall 1.8s linear forwards!important}',
-      '@keyframes dg-confetti-fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}'
+      '#dg-confetti-layer i{position:absolute!important;top:-8vh!important;',
+      'width:var(--w,7px)!important;height:var(--h,9px)!important;border-radius:var(--br,50%)!important;',
+      'opacity:0!important;animation:dg-confetti-fall var(--dur,2.4s) cubic-bezier(.25,.55,.4,1) var(--delay,0s) forwards!important}',
+      '@keyframes dg-confetti-fall{',
+      '0%{transform:translate3d(0,0,0) rotate(0deg) scale(.6);opacity:0}',
+      '14%{opacity:.85}',
+      '50%{transform:translate3d(calc(var(--sway,20px) * -1),46vh,0) rotate(calc(var(--r,260deg) * .5)) scale(1)}',
+      '100%{transform:translate3d(var(--sway,20px),104vh,0) rotate(var(--r,260deg)) scale(1);opacity:0}}'
     ].join('');
 
     const wrap = document.createElement('div');
@@ -43,15 +47,19 @@
     let celebrated = false;
 
     function burst() {
-      const colors = ['#3b5bfe', '#8aa1ff', '#2f4ce0', '#22a06b', '#ffb020', '#ff5c7a'];
-      for (let i = 0; i < 24; i++) {
+      const colors = ['#b9c9ff', '#8aa1ff', '#6f8bff', '#3b5bfe', '#c7d5ff', '#9db4ff'];
+      for (let i = 0; i < 22; i++) {
         const p = document.createElement('i');
         p.style.left = Math.random() * 100 + '%';
         p.style.background = colors[i % colors.length];
-        p.style.animationDuration = (1.4 + Math.random() * 1.2) + 's';
-        p.style.animationDelay = (Math.random() * .25) + 's';
+        p.style.setProperty('--w', (5 + Math.random() * 5).toFixed(1) + 'px');
+        p.style.setProperty('--h', (7 + Math.random() * 6).toFixed(1) + 'px');
+        p.style.setProperty('--sway', (12 + Math.random() * 34).toFixed(0) + 'px');
+        p.style.setProperty('--r', (140 + Math.random() * 220).toFixed(0) + 'deg');
+        p.style.setProperty('--dur', (2.2 + Math.random() * 1.2).toFixed(2) + 's');
+        p.style.setProperty('--delay', (Math.random() * .3).toFixed(2) + 's');
         confettiLayer.appendChild(p);
-        setTimeout(() => p.remove(), 3000);
+        setTimeout(() => p.remove(), 4000);
       }
     }
 
