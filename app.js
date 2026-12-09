@@ -437,19 +437,24 @@
     }
   });
 
+  const PETAL_COLORS = ['#b9c9ff', '#8aa1ff', '#6f8bff', '#3b5bfe', '#c7d5ff', '#9db4ff'];
+
   function burstConfetti(count) {
     const layer = $('confettiLayer');
-    const colors = ['#3b5bfe', '#8aa1ff', '#2f4ce0', '#22a06b', '#ffb020', '#ff5c7a'];
     const n = count || 16;
     for (let i = 0; i < n; i++) {
       const p = document.createElement('i');
       p.className = 'confetti';
       p.style.left = Math.random() * 100 + '%';
-      p.style.background = colors[i % colors.length];
-      p.style.animationDuration = (1.4 + Math.random() * 1.2) + 's';
-      p.style.animationDelay = (Math.random() * .25) + 's';
+      p.style.background = PETAL_COLORS[i % PETAL_COLORS.length];
+      p.style.setProperty('--w', (5 + Math.random() * 5).toFixed(1) + 'px');
+      p.style.setProperty('--h', (7 + Math.random() * 6).toFixed(1) + 'px');
+      p.style.setProperty('--sway', (12 + Math.random() * 34).toFixed(0) + 'px');
+      p.style.setProperty('--r', (140 + Math.random() * 220).toFixed(0) + 'deg');
+      p.style.setProperty('--dur', (2.2 + Math.random() * 1.2).toFixed(2) + 's');
+      p.style.setProperty('--delay', (Math.random() * .3).toFixed(2) + 's');
       layer.appendChild(p);
-      setTimeout(() => p.remove(), 3000);
+      setTimeout(() => p.remove(), 4000);
     }
   }
 
