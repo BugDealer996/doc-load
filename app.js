@@ -85,6 +85,8 @@
   let saved = 0;
   let busy = false;
   let resultKind = null;
+  let runToken = 0;
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
   function paintResult() {
     const result = $('labResult');
@@ -162,16 +164,18 @@
     setTimeout(() => { confirm.hidden = true; }, 200);
   }
 
-  // 过程轨道：依次点亮「记录 → 检测 → 提醒」
+  // 过程轨道：严格线性推进——1 结束才走到 2，2 结束才走到 3
   const trackNodes = document.querySelectorAll('.track-node');
   const trackLines = document.querySelectorAll('.track-line');
-  function setStage(n) {
+  function activateNode(n) {
     trackNodes.forEach((node, i) => {
       const stage = i + 1;
       node.classList.toggle('done', stage < n);
       node.classList.toggle('active', stage === n);
     });
-    trackLines.forEach((line, i) => line.classList.toggle('on', i + 1 < n));
+  }
+  function fillLine(index) {
+    if (trackLines[index]) trackLines[index].classList.add('on');
   }
   function resetTrack() {
     trackNodes.forEach((node) => node.classList.remove('done', 'active'));
@@ -204,29 +208,48 @@
     paintResult();
   }
 
-  function beginDownload() {
-    if (busy) return;
+  async function beginDownload() {
+    if (busy) return false;
+    const token = ++runToken;
     busy = true;
     result.hidden = true;
     hint.hidden = true;
     startBtn.hidden = true;
     progress.hidden = false;
     resetTrack();
-    setStage(1);
+    activateNode(1);
     requestAnimationFrame(() => {
       progress.classList.add('show');
       progress.classList.remove('run');
       void progress.offsetWidth;
       progress.classList.add('run');
     });
-    setTimeout(() => {
-      progress.classList.remove('show');
-      setStage(2);
-      setTimeout(() => { setStage(3); showConfirm(); }, reduced ? 10 : 260);
-    }, reduced ? 10 : 950);
+
+    // 1：下载进度条走完
+    await sleep(reduced ? 10 : 940);
+    if (token !== runToken) return false;
+    progress.classList.remove('show');
+
+    // 1 → 2：第一条线完整走完后，节点 2 才亮起
+    fillLine(0);
+    await sleep(reduced ? 10 : 520);
+    if (token !== runToken) return false;
+    activateNode(2);
+
+    // 2 → 3：短暂停留后第二条线才起步，走完才到提醒
+    await sleep(reduced ? 10 : 220);
+    if (token !== runToken) return false;
+    fillLine(1);
+    await sleep(reduced ? 10 : 520);
+    if (token !== runToken) return false;
+    activateNode(3);
+    showConfirm();
+    return true;
   }
 
   function resetLab(customHint) {
+    runToken += 1;
+    hideConfirm();
     resultKind = null;
     result.hidden = true;
     progress.hidden = false;
@@ -256,21 +279,21 @@
 
   /* ---------- 开场自动演示：一打开就看到完整故事 ---------- */
   if (!reduced) {
-    window.setTimeout(() => {
+    window.setTimeout(async () => {
       if (busy) return;
       hint.textContent = dict[lang]['lab.auto'];
-      beginDownload();
+      const started = await beginDownload();
+      if (!started) return;
+      const token = runToken;
       // 弹出确认后短暂停留，替用户选「取消」，展示省下空间的惊喜
-      window.setTimeout(() => {
-        if (!confirm.hidden) {
-          hideConfirm();
-          window.setTimeout(() => {
-            finish('cancel');
-            // 展示结果后自动复位，把主动权交还用户
-            window.setTimeout(() => resetLab(dict[lang]['lab.yourTurn']), 2400);
-          }, 180);
-        }
-      }, 1900);
+      await sleep(1900);
+      if (token !== runToken || confirm.hidden) return;
+      hideConfirm();
+      await sleep(180);
+      finish('cancel');
+      // 展示结果后自动复位，把主动权交还用户
+      await sleep(2400);
+      if (token === runToken) resetLab(dict[lang]['lab.yourTurn']);
     }, 900);
   }
 
