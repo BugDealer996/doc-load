@@ -2,6 +2,8 @@ window.DG_STRINGS = {
   locale: 'en-US',
   confirmTag: 'Duplicate download detected',
   confirmHeading: 'You already downloaded this file',
+  batchHeading: '{n} duplicate downloads detected',
+  batchQuestion: 'Cancel blocks all {n} downloads; Continue saves them all normally.',
   confirmSub: 'Download it again? Choose what works best for you.',
   fileNameLabel: 'File name',
   sizeLabel: 'File size',
