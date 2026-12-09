@@ -1,6 +1,5 @@
-/* Confirmation card — visually identical to the landing page demo dialog:
-   airy translucent overlay, layered glass card, floating gradient icon with a
-   pulsing ring, and capsule buttons. */
+/* Minimal confirmation dialog — same shape and motion as the landing demo:
+   floating ring logo, one title, one line, two capsule buttons, no extra chrome. */
 :root {
   color-scheme: light dark;
   --brand: #3b5bfe; --brand: light-dark(#3b5bfe, #7b95ff);
@@ -29,33 +28,21 @@ body {
 .embedded .overlay { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .card {
   position: relative;
-  width: min(420px, 100%);
-  padding: 30px 26px 24px;
+  width: min(360px, 100%);
+  padding: 28px 24px 24px;
   border-radius: 20px;
   background: linear-gradient(160deg, rgba(255,255,255,.98), rgba(246,249,255,.98));
   background: light-dark(linear-gradient(160deg, rgba(255,255,255,.98), rgba(246,249,255,.98)), linear-gradient(160deg, rgba(28,32,44,.96), rgba(22,25,34,.96)));
   border: 1px solid rgba(255,255,255,.9);
-  box-shadow: 0 28px 70px rgba(24,38,86,.26), 0 2px 10px rgba(59,91,254,.08), inset 0 1px 0 #fff;
-  color: var(--ink);
+  box-shadow: 0 10px 30px rgba(24,38,86,.12), inset 0 1px 0 #fff;
+  text-align: center;
   transform: translateY(18px) scale(.9);
   opacity: 0;
   transition: transform .42s cubic-bezier(.16,1,.3,1), opacity .3s ease;
 }
-.card::before {
-  content: ''; position: absolute; inset: -1px; border-radius: 20px; padding: 1px;
-  background: linear-gradient(135deg, rgba(59,91,254,.35), rgba(59,91,254,0) 45%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
-}
 .overlay.in .card { transform: none; opacity: 1; }
-.tag {
-  position: absolute; top: 16px; right: 18px;
-  padding: 4px 9px; border-radius: 999px;
-  background: #eef2ff; background: light-dark(#eef2ff, #1d2740);
-  color: var(--brand); font-size: 10px; font-weight: 750;
-}
 .icon {
-  position: relative; width: 62px; height: 62px; margin: 0 auto 15px;
+  position: relative; width: 62px; height: 62px; margin: 0 auto 14px;
   display: grid; place-items: center; border-radius: 18px;
   background: linear-gradient(160deg, rgba(255,255,255,.98), rgba(238,242,255,.98));
   background: light-dark(linear-gradient(160deg, rgba(255,255,255,.98), rgba(238,242,255,.98)), linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.06)));
@@ -67,21 +54,11 @@ body {
 @keyframes icon-float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
 @keyframes icon-ring { 0%,100%{transform:scale(1);opacity:.6} 50%{transform:scale(1.12);opacity:0} }
 .icon svg { width: 40px; height: 40px; }
-.title { margin: 0 0 8px; text-align: center; font-size: 16px; font-weight: 800; letter-spacing: -.01em; }
-.desc { margin: 0 0 16px; text-align: center; color: var(--muted); font-size: 12px; line-height: 1.7; }
-.preview {
-  margin: 0 0 16px; padding: 12px 14px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, .6); background: light-dark(rgba(255, 255, 255, .6), rgba(255, 255, 255, .07));
-  border: 1px solid rgba(255,255,255,.7);
-  font-size: 11.5px; line-height: 1.65;
-}
-.file-row { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; }
-.file-row strong { font-size: 12.5px; font-weight: 750; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.file-row em { margin-left: auto; font-style: normal; color: var(--brand); font-weight: 750; flex: none; }
-.meta-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; color: var(--muted); }
-.meta-row b { color: var(--ink); font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 65%; }
-.note { margin: 0 0 16px; text-align: center; color: var(--muted); font-size: 11px; line-height: 1.7; }
+/* 深浅沿环形流动：只改变每段亮度，不旋转图形 */
+.icon svg .ring-seg { animation: ring-flow 1.6s ease-in-out infinite; animation-delay: calc(var(--i) * .16s); }
+@keyframes ring-flow { 0%, 100% { opacity: 1; } 50% { opacity: .22; } }
+.title { margin: 0 0 9px; text-align: center; font-size: 16px; font-weight: 800; letter-spacing: -.01em; }
+.desc { margin: 0 0 20px; text-align: center; color: var(--muted); font-size: 12px; line-height: 1.7; }
 .actions { display: flex; gap: 10px; }
 .btn {
   flex: 1; padding: 11px 14px; border-radius: 999px;
@@ -100,15 +77,22 @@ body {
   background: #fff; background: light-dark(#fff, rgba(255, 255, 255, .08));
   color: var(--ink);
 }
-.foot { margin: 14px 0 0; text-align: center; color: var(--muted); font-size: 10px; }
-/* Interception celebration — same particles and timing as the landing demo. */
+/* Interception celebration — soft drifting petals, same motion as the demo. */
 .dg-confetti-layer { position: fixed; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
 .dg-confetti-layer i {
-  position: absolute; top: -12px; width: 8px; height: 12px; border-radius: 2px;
-  animation: dg-confetti-fall 1.8s linear forwards;
+  position: absolute; top: -8vh;
+  width: var(--w, 7px); height: var(--h, 9px);
+  border-radius: var(--br, 50%);
+  opacity: 0;
+  animation: dg-confetti-fall var(--dur, 2.4s) cubic-bezier(.25,.55,.4,1) var(--delay, 0s) forwards;
 }
-@keyframes dg-confetti-fall { to { transform: translateY(105vh) rotate(720deg); opacity: .2; } }
+@keyframes dg-confetti-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(.6); opacity: 0; }
+  14% { opacity: .85; }
+  50% { transform: translate3d(calc(var(--sway, 20px) * -1), 46vh, 0) rotate(calc(var(--r, 260deg) * .5)) scale(1); }
+  100% { transform: translate3d(var(--sway, 20px), 104vh, 0) rotate(var(--r, 260deg)) scale(1); opacity: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .overlay, .card, .btn, .icon, .icon::after { animation: none; transition: none; }
+  .overlay, .card, .btn, .icon, .icon::after, .icon svg .ring-seg { animation: none; transition: none; }
   .dg-confetti-layer { display: none; }
 }
