@@ -99,6 +99,14 @@ body {
   color: var(--ink);
 }
 .foot { margin: 14px 0 0; text-align: center; color: var(--muted); font-size: 10px; }
+/* Interception celebration — same particles and timing as the landing demo. */
+.dg-confetti-layer { position: fixed; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
+.dg-confetti-layer i {
+  position: absolute; top: -12px; width: 8px; height: 12px; border-radius: 2px;
+  animation: dg-confetti-fall 1.8s linear forwards;
+}
+@keyframes dg-confetti-fall { to { transform: translateY(105vh) rotate(720deg); opacity: .2; } }
 @media (prefers-reduced-motion: reduce) {
   .overlay, .card, .btn, .icon, .icon::after { animation: none; transition: none; }
+  .dg-confetti-layer { display: none; }
 }
