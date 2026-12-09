@@ -4,6 +4,11 @@
   const params = new URLSearchParams(location.search);
   const id = params.get('id') || '';
 
+  // When shown inside the current page overlay, the host page already dims and
+  // blurs the background. Drop our own tinted layer so there is no dark frame
+  // sitting behind the card.
+  if (window.parent !== window) document.body.classList.add('embedded');
+
   function formatSize(bytes) {
     const n = Number(bytes) || 0;
     if (n <= 0) return t.unknown || 'Unknown';
