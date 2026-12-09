@@ -43,7 +43,7 @@ svg { display: block; }
 .brand { display: inline-flex; align-items: center; gap: 10px; flex: none; cursor: pointer; }
 .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; }
 .brand-mark svg { width: 28px; height: 28px; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
-.brand:hover .brand-mark svg { transform: rotate(-12deg) scale(1.06); }
+.brand:hover .brand-mark svg { transform: scale(1.08); }
 .brand.pop .brand-mark svg { animation: brand-pop .7s cubic-bezier(.2,.8,.2,1); }
 @keyframes brand-pop { 0%{transform:rotate(0)} 40%{transform:rotate(200deg) scale(1.2)} 100%{transform:rotate(360deg)} }
 .brand-name { font-size: 16px; font-weight: 750; letter-spacing: -.01em; }
@@ -149,10 +149,11 @@ h1 { margin: 22px 0 18px; font-size: clamp(38px, 4.2vw, 54px); line-height: 1.16
   border: 1px solid var(--line);
   box-shadow: 0 4px 12px rgba(59,91,254,.1);
 }
-.lab-file-icon svg { width: 30px; height: 30px; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
-.lab:hover .lab-file-icon svg { transform: rotate(36deg); }
-.lab-file.bump .lab-file-icon svg { animation: spin-fast .7s cubic-bezier(.2,.8,.2,1); }
-@keyframes spin-fast { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+.lab-file-icon svg { width: 30px; height: 30px; }
+/* 深浅沿环形流动：只改变每段亮度，不旋转图形 */
+.ring-svg.anim .ring-seg { animation: ring-flow 1.6s ease-in-out infinite; animation-delay: calc(var(--i) * .16s); }
+@keyframes ring-flow { 0%, 100% { opacity: 1; } 50% { opacity: .22; } }
+.lab-file.bump .ring-svg.anim .ring-seg { animation-duration: .7s; }
 .lab-file-meta { min-width: 0; flex: 1; }
 .lab-file-meta strong { display: block; font-size: 13.5px; }
 .lab-file-meta small { display: block; margin-top: 4px; color: #9ca3af; font-size: 11px; }
